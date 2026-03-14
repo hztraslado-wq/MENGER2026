@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menger Club · Comparador de Precios VIRCH</title>
+<meta name="description" content="Compará precios de carnes entre los comercios del Valle Inferior del Río Chubut.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥩</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Barlow+Condensed:wght@300;400;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rojo:#B91C1C;--rojo2:#EF4444;--rojo3:#7F1D1D;
+  --crema:#FDFAF5;--hueso:#F0EAE0;--hueso2:#E5DDD1;
+  --tierra:#92400E;--carbon:#111827;--carbon2:#1F2937;
+  --gris:#374151;--gris2:#6B7280;--gris3:#9CA3AF;
+  --oro:#D97706;--oro2:#FCD34D;
+  --verde:#059669;--verde2:#D1FAE5;--verde3:#065F46;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--crema);font-family:'Barlow',sans-serif;color:var(--carbon);min-height:100vh}
+
+/* HEADER */
+header{background:var(--carbon);position:sticky;top:0;z-index:300;border-bottom:3px solid var(--rojo);box-shadow:0 4px 28px rgba(0,0,0,.7)}
+.hdr{display:flex;align-items:center;justify-content:space-between;padding:13px 30px;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:13px}
+.logo-ball{width:52px;height:52px;background:var(--rojo);border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 0 0 4px rgba(185,28,28,.22)}
+.logo h1{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;color:#fff;line-height:1}
+.logo p{font-family:'Barlow Condensed',sans-serif;font-size:.7rem;letter-spacing:3px;text-transform:uppercase;color:var(--oro2);margin-top:2px}
+.hbtns{display:flex;gap:8px;flex-wrap:wrap}
+.hb{border:none;border-radius:8px;padding:9px 16px;cursor:pointer;font-family:'Barlow Condensed',sans-serif;font-size:.82rem;letter-spacing:1px;text-transform:uppercase;transition:all .2s;display:flex;align-items:center;gap:6px}
+.hb-r{background:var(--rojo);color:#fff}.hb-r:hover{background:var(--rojo2);transform:scale(1.03)}
+.hb-g{background:rgba(255,255,255,.07);color:#bbb;border:1px solid rgba(255,255,255,.12)}.hb-g:hover{background:rgba(255,255,255,.14);color:#fff}
+.cbar{background:linear-gradient(90deg,var(--rojo3),var(--rojo),var(--rojo3));display:flex;justify-content:center;flex-wrap:wrap;gap:4px 18px;padding:7px 18px}
+.ctag{font-family:'Barlow Condensed',sans-serif;font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.87);display:flex;align-items:center;gap:5px}
+.ctag::before{content:'◆';font-size:.4rem;color:var(--oro2)}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;background:var(--carbon);padding:58px 28px 50px;text-align:center}
+.hero-svg{position:absolute;inset:0;opacity:.08}
+.hero-ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,24,39,.5) 0%,rgba(17,24,39,.97) 100%)}
+.hero-in{position:relative;z-index:1;max-width:700px;margin:0 auto}
+.eyebrow{font-family:'Barlow Condensed',sans-serif;font-size:.74rem;letter-spacing:4px;text-transform:uppercase;color:var(--oro2);margin-bottom:14px;display:flex;align-items:center;justify-content:center;gap:10px}
+.eyebrow::before,.eyebrow::after{content:'';flex:1;max-width:55px;height:1px;background:rgba(252,211,77,.3)}
+.hero h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.4rem);color:#fff;line-height:1.08;margin-bottom:14px}
+.hero h2 em{color:var(--oro2);font-style:italic}
+.hero p{color:rgba(255,255,255,.55);font-size:.97rem;line-height:1.75;margin-bottom:30px}
+.hstats{display:flex;justify-content:center;gap:36px;flex-wrap:wrap}
+.hs .n{font-family:'Barlow Condensed',sans-serif;font-size:2.2rem;font-weight:800;color:var(--oro2);line-height:1}
+.hs .l{font-size:.68rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.36);margin-top:3px}
+
+/* GALERÍA */
+.galeria{background:var(--carbon2);padding:52px 0}
+.gal-head{text-align:center;padding:0 28px;margin-bottom:30px}
+.gal-head h3{font-family:'Playfair Display',serif;font-size:1.85rem;color:#fff;margin-bottom:6px}
+.gal-head p{font-family:'Barlow Condensed',sans-serif;font-size:.73rem;letter-spacing:3px;text-transform:uppercase;color:var(--gris2)}
+.strip{display:flex;gap:16px;overflow-x:auto;padding:4px 28px 16px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--rojo) rgba(255,255,255,.06)}
+.strip::-webkit-scrollbar{height:4px}
+.strip::-webkit-scrollbar-thumb{background:var(--rojo);border-radius:4px}
+.ctile{flex:0 0 220px;border-radius:16px;overflow:hidden;position:relative;cursor:pointer;scroll-snap-align:start;transition:transform .28s,box-shadow .28s;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.ctile:hover{transform:scale(1.06) translateY(-4px);box-shadow:0 16px 40px rgba(185,28,28,.4)}
+.ctile-art{width:100%;height:170px;display:block;transition:transform .4s}
+.ctile:hover .ctile-art{transform:scale(1.05)}
+.ctile-lbl{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.9));padding:26px 14px 14px}
+.ctile-lbl span{font-family:'Barlow Condensed',sans-serif;font-size:.63rem;letter-spacing:2px;text-transform:uppercase;color:var(--oro2);display:block;margin-bottom:2px}
+.ctile-lbl strong{font-family:'Playfair Display',serif;font-size:1.1rem;color:#fff}
+.ctile-badge{position:absolute;top:11px;right:11px;background:var(--rojo);color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:.65rem;letter-spacing:1px;padding:3px 9px;border-radius:20px;text-transform:uppercase}
+.ctile-price{position:absolute;top:11px;left:11px;background:rgba(0,0,0,.65);color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:.8rem;font-weight:700;padding:3px 10px;border-radius:20px}
+
+/* CONTROLES */
+.controls{max-width:1340px;margin:0 auto;padding:24px 28px 12px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sec-lbl{font-family:'Barlow Condensed',sans-serif;font-size:.95rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--gris2)}
+.pills{display:flex;gap:7px;flex-wrap:wrap}
+.pill{background:#fff;border:1.5px solid #E5E7EB;border-radius:20px;padding:5px 15px;font-family:'Barlow Condensed',sans-serif;font-size:.76rem;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:all .18s;color:var(--gris)}
+.pill:hover,.pill.on{background:var(--carbon);border-color:var(--carbon);color:#fff}
+
+/* GRID CARDS */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:26px;padding:14px 28px 70px;max-width:1340px;margin:0 auto}
+.card{background:#fff;border-radius:18px;overflow:hidden;cursor:pointer;border:2px solid transparent;box-shadow:0 3px 16px rgba(0,0,0,.07);transition:all .28s cubic-bezier(.34,1.56,.64,1)}
+.card:hover{transform:translateY(-10px);box-shadow:0 20px 55px rgba(185,28,28,.17);border-color:var(--rojo)}
+.card-art{width:100%;height:210px;display:block;transition:transform .5s ease}
+.card:hover .card-art{transform:scale(1.05)}
+.card-img{position:relative;height:210px;overflow:hidden;background:var(--hueso)}
+.card-shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.5) 0%,transparent 55%)}
+.card-hl{position:absolute;inset:0;background:linear-gradient(135deg,rgba(185,28,28,.84),rgba(0,0,0,.55));display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transition:opacity .25s;gap:8px}
+.card:hover .card-hl{opacity:1}
+.card-hl span{font-family:'Barlow Condensed',sans-serif;font-size:1.05rem;letter-spacing:2px;text-transform:uppercase;color:#fff}
+.card-hl small{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:3px 14px;font-family:'Barlow Condensed',sans-serif;font-size:.73rem;color:rgba(255,255,255,.88)}
+.cbadge{position:absolute;bottom:12px;left:12px;background:rgba(0,0,0,.7);color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:.72rem;letter-spacing:1px;padding:4px 12px;border-radius:20px}
+.card-body{padding:17px 19px 19px}
+.card-body h3{font-family:'Playfair Display',serif;font-size:1.42rem;color:var(--carbon);margin-bottom:3px}
+.card-sub{font-family:'Barlow Condensed',sans-serif;font-size:.71rem;color:var(--gris2);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:13px}
+.card-foot{display:flex;align-items:center;justify-content:space-between}
+.pfrom{display:flex;align-items:baseline;gap:4px}
+.pfrom .dsd{font-size:.7rem;color:var(--gris3);text-transform:uppercase;letter-spacing:1px}
+.pfrom .val{font-family:'Barlow Condensed',sans-serif;font-size:1.7rem;font-weight:700;color:var(--verde)}
+.pfrom .kg{font-size:.77rem;color:var(--gris3)}
+.nloc{background:var(--hueso);border-radius:12px;padding:3px 10px;font-family:'Barlow Condensed',sans-serif;font-size:.74rem;color:var(--gris2)}
+
+/* COMO FUNCIONA */
+.como{background:#fff;padding:56px 28px;border-top:1px solid var(--hueso2)}
+.como-in{max-width:1100px;margin:0 auto}
+.como-head{text-align:center;margin-bottom:40px}
+.como-head h3{font-family:'Playfair Display',serif;font-size:1.9rem;color:var(--carbon);margin-bottom:8px}
+.como-head p{color:var(--gris2);font-size:.92rem}
+.como-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:24px}
+.como-card{text-align:center;padding:28px 20px;background:var(--crema);border-radius:16px;border:1.5px solid var(--hueso2);transition:transform .2s,box-shadow .2s}
+.como-card:hover{transform:translateY(-4px);box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.como-card .icon{font-size:2.6rem;margin-bottom:14px;display:block}
+.como-card h4{font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:8px;color:var(--carbon)}
+.como-card p{font-size:.83rem;color:var(--gris2);line-height:1.6}
+
+/* MODAL */
+.mbg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:500;align-items:flex-start;justify-content:center;padding:20px 12px;overflow-y:auto}
+.mbg.open{display:flex}
+.modal{background:#fff;border-radius:22px;width:100%;max-width:840px;box-shadow:0 40px 100px rgba(0,0,0,.6);animation:pop .3s cubic-bezier(.34,1.56,.64,1);margin:auto}
+@keyframes pop{from{transform:scale(.86);opacity:0}to{transform:scale(1);opacity:1}}
+.mtop{position:relative;height:260px;border-radius:22px 22px 0 0;overflow:hidden}
+.mtop-art{width:100%;height:100%;display:block}
+.mtop-txt{position:absolute;bottom:0;left:0;right:0;padding:24px 32px;background:linear-gradient(transparent,rgba(0,0,0,.9))}
+.mtop-txt .mey{font-family:'Barlow Condensed',sans-serif;font-size:.7rem;letter-spacing:3px;text-transform:uppercase;color:var(--oro2);margin-bottom:5px}
+.mtop-txt h2{font-family:'Playfair Display',serif;font-size:2.4rem;color:#fff;line-height:1}
+.mtop-txt h2 small{font-size:.95rem;font-family:'Barlow',sans-serif;color:rgba(255,255,255,.5);display:block;margin-top:3px;font-style:italic}
+.mx{position:absolute;top:14px;right:14px;background:rgba(0,0,0,.5);color:#fff;border:none;width:40px;height:40px;border-radius:50%;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.mx:hover{background:var(--rojo)}
+.mbody{padding:26px 32px 34px}
+.tabs{display:flex;gap:4px;background:var(--hueso);border-radius:10px;padding:4px;margin-bottom:22px}
+.tb{flex:1;border:none;background:none;border-radius:7px;padding:9px 8px;cursor:pointer;transition:all .18s;font-family:'Barlow Condensed',sans-serif;font-size:.79rem;letter-spacing:1px;text-transform:uppercase;color:var(--gris2)}
+.tb.on{background:#fff;color:var(--carbon);box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.tc{display:none}.tc.on{display:block}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.chip{border:1.5px solid #E5E7EB;background:#fff;border-radius:16px;padding:4px 12px;font-family:'Barlow Condensed',sans-serif;font-size:.72rem;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all .18s;color:var(--gris)}
+.chip:hover,.chip.on{background:var(--carbon);border-color:var(--carbon);color:#fff}
+.rk-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.rk-hd h4{font-family:'Barlow Condensed',sans-serif;font-size:.74rem;letter-spacing:3px;text-transform:uppercase;color:var(--gris2)}
+.rk-hd span{font-size:.73rem;color:var(--gris3)}
+.prow{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:12px;border:1.5px solid #F3F4F6;margin-bottom:8px;transition:background .15s}
+.prow:hover{background:#FAFAFA}
+.prow.r1{border-color:var(--verde);background:var(--verde2)}
+.prow.r2{border-color:#A7F3D0;background:#ECFDF5}
+.prow.r3{border-color:#D1FAE5}
+.rnum{min-width:32px;height:32px;border-radius:50%;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:.95rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;background:var(--gris2);color:#fff}
+.r1 .rnum{background:var(--verde)}.r2 .rnum{background:#34D399;color:#fff}.r3 .rnum{background:#6EE7B7;color:var(--carbon)}
+.rlocal{flex:1;min-width:0}
+.rlocal .nom{font-weight:600;font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rlocal .meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:5px}
+.tag{font-family:'Barlow Condensed',sans-serif;font-size:.67rem;letter-spacing:1px;text-transform:uppercase;background:var(--hueso);border-radius:6px;padding:2px 8px;color:var(--gris2);display:flex;align-items:center;gap:3px;white-space:nowrap}
+.tag a{color:var(--rojo);text-decoration:none}.tag a:hover{text-decoration:underline}
+.rprecio{font-family:'Barlow Condensed',sans-serif;font-size:1.55rem;font-weight:700;color:var(--carbon);white-space:nowrap;flex-shrink:0}
+.rprecio sup{font-size:.75rem;font-weight:400;color:var(--gris3)}
+.r1 .rprecio{color:var(--verde3)}
+.row-btns{display:flex;gap:5px;flex-shrink:0;align-items:flex-start;margin-top:1px}
+.ebtn{background:none;border:1.5px solid #E5E7EB;color:var(--gris3);border-radius:6px;padding:4px 8px;font-size:.68rem;cursor:pointer;font-family:'Barlow',sans-serif;transition:all .15s}
+.ebtn:hover{border-color:var(--rojo);color:var(--rojo);background:#FFF5F5}
+.dbtn{background:none;border:none;color:#D1D5DB;font-size:.95rem;cursor:pointer;padding:3px 5px;transition:color .15s}
+.dbtn:hover{color:var(--rojo)}
+.ied{display:none;background:#FFFBF5;border:1.5px dashed var(--tierra);border-radius:13px;padding:16px;margin-bottom:8px;animation:fd .2s ease}
+@keyframes fd{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+.ied.open{display:block}
+.ied-title{font-family:'Barlow Condensed',sans-serif;font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--gris2);margin-bottom:12px;border-bottom:1px solid var(--hueso2);padding-bottom:7px}
+.egrid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.field label{display:block;font-size:.71rem;font-weight:600;color:var(--gris);letter-spacing:.5px;margin-bottom:4px}
+.field input,.field select{width:100%;border:1.5px solid #D1D5DB;border-radius:7px;padding:7px 10px;font-family:'Barlow',sans-serif;font-size:.87rem;color:var(--carbon);outline:none;transition:border-color .15s}
+.field input:focus,.field select:focus{border-color:var(--rojo)}
+.field input::placeholder{color:#C4C9D4}
+.eacts{display:flex;gap:8px}
+.bsave{background:var(--rojo);color:#fff;border:none;border-radius:7px;padding:8px 20px;font-family:'Barlow Condensed',sans-serif;font-size:.88rem;letter-spacing:1px;cursor:pointer;transition:background .15s}
+.bsave:hover{background:var(--rojo2)}
+.bcanc{background:none;color:var(--gris2);border:1.5px solid #D1D5DB;border-radius:7px;padding:8px 12px;font-family:'Barlow Condensed',sans-serif;font-size:.88rem;cursor:pointer}
+.addform{background:var(--hueso);border-radius:13px;padding:18px;margin-bottom:16px}
+.addform h4{font-family:'Barlow Condensed',sans-serif;font-size:.76rem;letter-spacing:2px;text-transform:uppercase;color:var(--gris2);margin-bottom:14px}
+.tip{font-size:.8rem;color:var(--gris2);line-height:1.55}.tip strong{color:var(--carbon)}
+.sbox{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.sc{background:var(--hueso);border-radius:10px;padding:13px;text-align:center}
+.sc.best{background:var(--verde2);border:1px solid #6EE7B7}
+.sc .sv{font-family:'Barlow Condensed',sans-serif;font-size:1.32rem;font-weight:700;color:var(--carbon);line-height:1}
+.sc.best .sv{color:var(--verde3)}
+.sc .sl{font-size:.7rem;color:var(--gris2);text-transform:uppercase;letter-spacing:1px;margin-top:3px}
+.sh4{font-family:'Barlow Condensed',sans-serif;font-size:.74rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--gris2);margin-bottom:10px;border-bottom:1px solid #E5E7EB;padding-bottom:6px}
+.brow{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.bname{font-size:.82rem;font-weight:500;min-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btrack{flex:1;height:8px;background:#E5E7EB;border-radius:4px;overflow:hidden}
+.bfill{height:100%;background:var(--rojo);border-radius:4px;transition:width .6s ease}
+.bval{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.83rem;min-width:72px;text-align:right}
+.top3-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #F3F4F6}
+.top3-n{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.1rem;color:var(--verde);min-width:22px}
+.top3-info{flex:1}.top3-info b{font-size:.93rem}.top3-info span{font-size:.74rem;color:var(--gris2);display:block}
+.top3-p{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.2rem}
+.empty{text-align:center;padding:36px 20px;color:var(--gris2)}
+.empty .ei{font-size:2.8rem;margin-bottom:10px}.empty p{font-size:.88rem;line-height:1.5}
+.notice{display:flex;align-items:center;gap:8px;margin-top:18px;background:var(--hueso);border-radius:9px;padding:10px 14px;font-size:.77rem;color:var(--gris2)}
+.notice .dot{color:var(--oro);font-size:1.1rem}
+#mglobal .modal{max-width:660px}
+#mglobal .mtop{height:120px;background:linear-gradient(135deg,#111827,#1f2937)}
+
+/* APORTES */
+.aportes{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--carbon) 0%,var(--carbon2) 100%);padding:68px 28px;text-align:center;border-top:1px solid rgba(255,255,255,.06)}
+.aportes::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 65% 65% at 50% 110%,rgba(185,28,28,.14),transparent)}
+.aportes-in{position:relative;z-index:1;max-width:620px;margin:0 auto}
+.ap-heart{font-size:3.2rem;display:block;margin-bottom:16px;animation:lat 1.6s ease-in-out infinite}
+@keyframes lat{0%,100%{transform:scale(1)}50%{transform:scale(1.22)}}
+.aportes h3{font-family:'Playfair Display',serif;font-size:2.1rem;color:#fff;margin-bottom:10px;line-height:1.1}
+.aportes h3 em{color:var(--oro2);font-style:italic}
+.ap-p{color:rgba(255,255,255,.48);font-size:.93rem;line-height:1.75;margin-bottom:32px}
+.cbu-box{background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.15);border-radius:16px;padding:20px 26px;display:inline-flex;align-items:center;gap:20px;flex-wrap:wrap;justify-content:center;margin-bottom:22px}
+.cbu-info{text-align:left}
+.cbu-lbl{font-family:'Barlow Condensed',sans-serif;font-size:.67rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--oro2);display:block;margin-bottom:7px}
+.cbu-num{font-family:'Barlow Condensed',sans-serif;font-size:1.15rem;letter-spacing:3px;color:#fff;font-weight:600;word-break:break-all}
+.bcopy{background:var(--oro);color:var(--carbon);border:none;border-radius:9px;padding:13px 24px;font-family:'Barlow Condensed',sans-serif;font-size:.9rem;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;font-weight:700;transition:all .2s;flex-shrink:0}
+.bcopy:hover{background:var(--oro2);transform:scale(1.06);box-shadow:0 6px 22px rgba(217,119,6,.4)}
+.ap-formas{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.ap-f{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:10px 16px;font-family:'Barlow Condensed',sans-serif;font-size:.77rem;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.ap-f strong{color:rgba(255,255,255,.88)}
+.ap-disc{font-size:.71rem;color:rgba(255,255,255,.25);font-family:'Barlow Condensed',sans-serif;letter-spacing:.5px}
+
+/* ══ LOGIN MODAL ══ */
+.login-bg{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:900;display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px)}
+.login-box{background:#fff;border-radius:22px;padding:40px 36px;width:100%;max-width:420px;text-align:center;box-shadow:0 40px 100px rgba(0,0,0,.6);animation:pop .3s cubic-bezier(.34,1.56,.64,1)}
+.login-icon{font-size:3rem;margin-bottom:16px;display:block}
+.login-box h2{font-family:'Playfair Display',serif;font-size:1.7rem;color:var(--carbon);margin-bottom:6px}
+.login-box p{font-size:.85rem;color:var(--gris2);margin-bottom:24px;line-height:1.5}
+.login-input{width:100%;border:2px solid #E5E7EB;border-radius:10px;padding:12px 16px;font-family:'Barlow',sans-serif;font-size:1rem;color:var(--carbon);outline:none;transition:border-color .2s;text-align:center;letter-spacing:3px;margin-bottom:12px}
+.login-input:focus{border-color:var(--rojo)}
+.login-btn{width:100%;background:var(--rojo);color:#fff;border:none;border-radius:10px;padding:13px;font-family:'Barlow Condensed',sans-serif;font-size:1rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:background .2s;margin-bottom:10px}
+.login-btn:hover{background:var(--rojo2)}
+.login-error{font-size:.82rem;color:var(--rojo);margin-top:4px;min-height:20px;font-weight:600}
+.login-pub-btn{background:none;border:none;color:var(--gris2);font-size:.8rem;cursor:pointer;font-family:'Barlow',sans-serif;text-decoration:underline;margin-top:8px}
+.login-pub-btn:hover{color:var(--carbon)}
+/* badge sesión activa en header */
+.session-badge{display:none;align-items:center;gap:6px;background:rgba(5,150,105,.15);border:1px solid rgba(5,150,105,.3);border-radius:20px;padding:5px 12px;font-family:'Barlow Condensed',sans-serif;font-size:.75rem;letter-spacing:1px;text-transform:uppercase;color:#34D399}
+.session-badge.show{display:flex}
+.session-badge button{background:none;border:none;color:#6EE7B7;cursor:pointer;font-size:.8rem;padding:0 0 0 6px;transition:color .15s}
+.session-badge button:hover{color:#fff}
+
+footer{background:var(--carbon);border-top:3px solid var(--rojo);padding:30px}
+.footer-in{max-width:1340px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.footer-logo{display:flex;align-items:center;gap:10px}
+.footer-ball{width:40px;height:40px;background:var(--rojo);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px}
+.footer-logo h4{font-family:'Playfair Display',serif;font-size:1.15rem;color:#fff}
+.footer-logo p{font-family:'Barlow Condensed',sans-serif;font-size:.64rem;letter-spacing:2px;text-transform:uppercase;color:var(--gris2)}
+.footer-copy{font-family:'Barlow Condensed',sans-serif;font-size:.68rem;letter-spacing:1.5px;text-transform:uppercase;color:#374151;text-align:right}
+.footer-copy b{color:var(--oro2)}
+.toast{position:fixed;bottom:24px;right:24px;z-index:9999;background:var(--carbon);color:#fff;border-left:4px solid var(--verde);border-radius:11px;padding:12px 20px;font-family:'Barlow Condensed',sans-serif;font-size:.9rem;box-shadow:0 8px 28px rgba(0,0,0,.4);transform:translateY(90px);opacity:0;transition:all .32s cubic-bezier(.34,1.56,.64,1);max-width:320px;pointer-events:none}
+.toast.show{transform:none;opacity:1}
+@media(max-width:640px){
+  .hdr{padding:10px 14px}.grid{padding:14px 14px 52px;gap:14px}
+  .mbody{padding:16px 16px 26px}.hero{padding:38px 16px 32px}
+  .aportes{padding:42px 16px}.sbox{grid-template-columns:repeat(2,1fr)}
+  .como-grid{grid-template-columns:1fr 1fr}.egrid2{grid-template-columns:1fr}
+}
+
+/* ══ DASHBOARD ══ */
+#dashSection{background:var(--carbon);color:#e5e7eb}
+.dash-hero{background:linear-gradient(135deg,var(--carbon) 0%,var(--carbon2) 100%);padding:40px 28px 36px;border-top:3px solid var(--rojo);position:relative;overflow:hidden}
+.dash-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 55% 80% at 0% 50%,rgba(185,28,28,.1),transparent),radial-gradient(ellipse 45% 60% at 100% 30%,rgba(217,119,6,.07),transparent)}
+.dash-hero-in{position:relative;z-index:1;max-width:1340px;margin:0 auto;display:flex;align-items:flex-start;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.dash-eyebrow{font-family:'Barlow Condensed',sans-serif;font-size:.72rem;letter-spacing:3px;text-transform:uppercase;color:var(--oro2);margin-bottom:8px}
+.dash-h2{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,2.2rem);color:#fff;line-height:1.1;margin-bottom:6px}
+.dash-h2 em{color:var(--oro2);font-style:italic}
+.dash-sub{font-family:'Barlow Condensed',sans-serif;font-size:.73rem;letter-spacing:2px;text-transform:uppercase;color:#6B7280}
+.dash-kpis{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.dkpi{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:13px;padding:14px 18px;min-width:130px;transition:transform .2s}
+.dkpi:hover{transform:translateY(-2px)}
+.dkpi.g{border-color:rgba(5,150,105,.3);background:rgba(5,150,105,.08)}
+.dkpi.r{border-color:rgba(185,28,28,.3);background:rgba(185,28,28,.08)}
+.dkpi.o{border-color:rgba(217,119,6,.3);background:rgba(217,119,6,.08)}
+.dkpi-n{font-family:'Barlow Condensed',sans-serif;font-size:1.9rem;font-weight:800;color:#fff;line-height:1}
+.dkpi.g .dkpi-n{color:#34D399}.dkpi.r .dkpi-n{color:#F87171}.dkpi.o .dkpi-n{color:var(--oro2)}
+.dkpi-l{font-family:'Barlow Condensed',sans-serif;font-size:.65rem;letter-spacing:2px;text-transform:uppercase;color:#6B7280;margin-top:3px}
+.dash-body{max-width:1340px;margin:0 auto;padding:24px 28px 50px;display:flex;flex-direction:column;gap:20px}
+.dash-row{display:flex;gap:20px;flex-wrap:wrap}
+.dash-row .dash-panel{min-width:260px;flex:1}
+.dash-panel{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:18px;overflow:hidden}
+.dash-panel.full{width:100%}
+.dp-head{padding:15px 20px;border-bottom:1px solid rgba(255,255,255,.07);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.dp-head h3{font-family:'Playfair Display',serif;font-size:1.05rem;color:#fff;display:flex;align-items:center;gap:7px}
+.dp-head h3 span{font-size:1.2rem}
+.dp-badge{font-family:'Barlow Condensed',sans-serif;font-size:.65rem;letter-spacing:1.5px;text-transform:uppercase;background:rgba(185,28,28,.18);color:#F87171;border:1px solid rgba(185,28,28,.28);border-radius:20px;padding:3px 10px}
+.dp-body{padding:18px 20px}
+.corte-block{margin-bottom:6px}
+.corte-toggle{width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:12px 16px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;transition:background .18s;color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:.88rem;letter-spacing:1px;text-transform:uppercase;gap:10px}
+.corte-toggle:hover{background:rgba(255,255,255,.08)}
+.corte-toggle.open{border-radius:10px 10px 0 0;background:rgba(185,28,28,.12);border-color:rgba(185,28,28,.25)}
+.ct-left{display:flex;align-items:center;gap:10px}
+.ct-precio-min{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.1rem;color:#34D399}
+.ct-arr{transition:transform .2s;font-size:1rem;color:#6B7280}
+.corte-toggle.open .ct-arr{transform:rotate(180deg)}
+.corte-rows{display:none;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.07);border-top:none;border-radius:0 0 10px 10px;overflow:hidden}
+.corte-rows.open{display:block}
+.crow{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid rgba(255,255,255,.04);transition:background .12s}
+.crow:last-child{border-bottom:none}
+.crow:hover{background:rgba(255,255,255,.04)}
+.crow.best{background:rgba(5,150,105,.07)}
+.crow-rank{min-width:28px;height:28px;border-radius:50%;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:.88rem;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.1);color:#fff;flex-shrink:0}
+.crow.best .crow-rank{background:var(--verde)}
+.crow-info{flex:1;min-width:0}
+.crow-nom{font-weight:600;font-size:.88rem;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crow-meta{display:flex;gap:5px;flex-wrap:wrap;margin-top:3px}
+.cm{font-family:'Barlow Condensed',sans-serif;font-size:.64rem;letter-spacing:1px;text-transform:uppercase;background:rgba(255,255,255,.07);border-radius:4px;padding:1px 6px;color:#9CA3AF;white-space:nowrap}
+.cm a{color:#93C5FD;text-decoration:none}.cm a:hover{text-decoration:underline}
+.crow-p{font-family:'Barlow Condensed',sans-serif;font-size:1.35rem;font-weight:700;color:#fff;white-space:nowrap;flex-shrink:0}
+.crow.best .crow-p{color:#34D399}
+.dash-comp{width:100%;border-collapse:collapse;font-size:.82rem}
+.dash-comp th{font-family:'Barlow Condensed',sans-serif;font-size:.65rem;letter-spacing:2px;text-transform:uppercase;color:#6B7280;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.1);text-align:center}
+.dash-comp th:first-child{text-align:left}
+.dash-comp td{padding:9px 12px;border-bottom:1px solid rgba(255,255,255,.05);text-align:center;vertical-align:middle}
+.dash-comp td:first-child{text-align:left;font-weight:600;color:#fff;font-size:.86rem}
+.dash-comp tr:last-child td{border-bottom:none}
+.dash-comp tr:hover td{background:rgba(255,255,255,.03)}
+.pchip{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.85rem;display:inline-block;padding:3px 10px;border-radius:7px}
+.pchip.mn{background:rgba(5,150,105,.2);color:#34D399;border:1px solid rgba(5,150,105,.3)}
+.pchip.md{background:rgba(255,255,255,.06);color:#d1d5db}
+.pchip.mx{background:rgba(185,28,28,.18);color:#F87171}
+.pchip.na{background:rgba(255,255,255,.03);color:#4B5563;font-size:.72rem}
+.dash-locales{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.dloc{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:14px 16px;transition:transform .18s,border-color .18s}
+.dloc:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.15)}
+.dloc h4{font-size:.9rem;font-weight:600;color:#fff;margin-bottom:4px}
+.dloc .dl-ciudad{font-family:'Barlow Condensed',sans-serif;font-size:.66rem;letter-spacing:1.5px;text-transform:uppercase;color:#6B7280;margin-bottom:7px}
+.dloc .dl-cortes{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.dloc .dc{font-family:'Barlow Condensed',sans-serif;font-size:.68rem;padding:2px 7px;border-radius:5px;border:1px solid rgba(217,119,6,.25);color:var(--oro2);background:rgba(217,119,6,.08)}
+.dloc .dl-contact{border-top:1px solid rgba(255,255,255,.06);padding-top:7px;display:flex;gap:8px;flex-wrap:wrap}
+.dloc .dl-contact a{font-family:'Barlow Condensed',sans-serif;font-size:.68rem;color:#9CA3AF;text-decoration:none;display:flex;align-items:center;gap:3px}
+.dloc .dl-contact a:hover{color:var(--oro2)}
+.close-dash{display:block;width:100%;background:rgba(255,255,255,.05);border:none;border-top:1px solid rgba(255,255,255,.08);color:#6B7280;font-family:'Barlow Condensed',sans-serif;font-size:.78rem;letter-spacing:2px;text-transform:uppercase;padding:14px;cursor:pointer;transition:background .18s}
+.close-dash:hover{background:rgba(255,255,255,.1);color:#fff}
+@media(max-width:700px){.dash-body{padding:14px 14px 40px}.dash-hero{padding:28px 14px 24px}.dash-hero-in{flex-direction:column}.dash-row{flex-direction:column}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hdr">
+    <div class="logo">
+      <div class="logo-ball">🥩</div>
+      <div><h1>Menger Club</h1><p>Comparador de Precios · VIRCH</p></div>
+    </div>
+    <div class="hbtns">
+      <div class="session-badge" id="sessionBadge">
+        <span>🔓 Sesión activa</span>
+        <button onclick="cerrarSesion()" title="Cerrar sesión">✕</button>
+      </div>
+      <button class="hb hb-g" onclick="toggleDashboard()">📊 Dashboard</button>
+      <button class="hb hb-r" onclick="pedirClave(()=>document.getElementById('mglobal').classList.add('open'))">＋ Publicar mi precio</button>
+    </div>
+  </div>
+</header>
+
+<div class="cbar">
+  <span class="ctag">28 de Julio</span><span class="ctag">Dolavon</span>
+  <span class="ctag">Gaiman</span><span class="ctag">Trelew</span><span class="ctag">Rawson</span>
+</div>
+
+<!-- HERO con SVG de fondo -->
+<div class="hero">
+  <svg class="hero-svg" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="500" fill="#1a0000"/>
+    <ellipse cx="200" cy="250" rx="350" ry="200" fill="#8B1A1A" opacity=".4"/>
+    <ellipse cx="1000" cy="250" rx="350" ry="200" fill="#7B1515" opacity=".35"/>
+    <path d="M100,350 Q300,200 500,300 Q700,400 900,250 Q1100,100 1200,200 L1200,500 L0,500Z" fill="#6B0F0F" opacity=".5"/>
+    <!-- llamas decorativas -->
+    <path d="M580,400 Q590,360 600,340 Q610,360 620,400Z" fill="#D97706" opacity=".6"/>
+    <path d="M590,400 Q598,370 605,355 Q612,370 618,400Z" fill="#FCD34D" opacity=".5"/>
+  </svg>
+  <div class="hero-ov"></div>
+  <div class="hero-in">
+    <div class="eyebrow">Valle Inferior del Río Chubut · Patagonia Argentina</div>
+    <h2>Los mejores precios<br>del <em>VIRCH</em></h2>
+    <p>Compará precios de carnes entre los comercios de las 5 ciudades del valle.<br>Cualquier local publica sus precios para garantizar competencia y transparencia.</p>
+    <div class="hstats">
+      <div class="hs"><div class="n" id="sLocales">0</div><div class="l">Locales</div></div>
+      <div class="hs"><div class="n">5</div><div class="l">Ciudades</div></div>
+      <div class="hs"><div class="n">5</div><div class="l">Cortes</div></div>
+      <div class="hs"><div class="n" id="sPrecios">0</div><div class="l">Precios</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- GALERÍA -->
+<div class="galeria">
+  <div class="gal-head">
+    <h3>Los 5 Cortes del VIRCH</h3>
+    <p>Hacé clic en cada corte para ver todos los precios</p>
+  </div>
+  <div class="strip" id="strip"></div>
+</div>
+
+<div class="controls">
+  <span class="sec-lbl">Todos los cortes</span>
+  <div class="pills">
+    <button class="pill on" onclick="filtrar('',this)">Todas</button>
+    <button class="pill" onclick="filtrar('Trelew',this)">Trelew</button>
+    <button class="pill" onclick="filtrar('Rawson',this)">Rawson</button>
+    <button class="pill" onclick="filtrar('Gaiman',this)">Gaiman</button>
+    <button class="pill" onclick="filtrar('Dolavon',this)">Dolavon</button>
+    <button class="pill" onclick="filtrar('28 de Julio',this)">28 de Julio</button>
+  </div>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<!-- COMO FUNCIONA -->
+<div class="como">
+  <div class="como-in">
+    <div class="como-head">
+      <h3>¿Cómo funciona Menger Club?</h3>
+      <p>Una plataforma transparente al servicio del Valle del Río Chubut</p>
+    </div>
+    <div class="como-grid">
+      <div class="como-card"><span class="icon">🏪</span><h4>Locales publican</h4><p>Cada comercio puede publicar y actualizar sus precios en tiempo real desde esta misma web.</p></div>
+      <div class="como-card"><span class="icon">📊</span><h4>Ranking automático</h4><p>Los precios se ordenan del más bajo al más alto, mostrando siempre las mejores opciones primero.</p></div>
+      <div class="como-card"><span class="icon">🤝</span><h4>Sin monopolios</h4><p>La transparencia favorece la competencia sana y beneficia a los vecinos de las 5 ciudades.</p></div>
+      <div class="como-card"><span class="icon">📍</span><h4>Info completa</h4><p>Cada local muestra dirección, teléfono y red social para contactarlos directamente.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL PRECIOS -->
+<div class="mbg" id="mbg">
+  <div class="modal">
+    <div class="mtop">
+      <svg class="mtop-art" id="mArt" viewBox="0 0 840 260" xmlns="http://www.w3.org/2000/svg"></svg>
+      <button class="mx" onclick="cerrarModal()">✕</button>
+      <div class="mtop-txt"><div class="mey">🏆 Mejores precios · VIRCH</div><h2 id="mTitulo"><small id="mSub"></small></h2></div>
+    </div>
+    <div class="mbody">
+      <div class="tabs">
+        <button class="tb on" onclick="switchTab('precios',this)">📋 Precios</button>
+        <button class="tb" onclick="switchTab('agregar',this)">＋ Publicar</button>
+        <button class="tb" onclick="switchTab('stats',this)">📊 Stats</button>
+      </div>
+      <div class="tc on" id="tc-precios">
+        <div class="rk-hd"><h4 id="rkCount">Cargando…</h4><span id="rkFecha"></span></div>
+        <div class="chips" id="mChips"></div>
+        <div id="pLista"></div>
+      </div>
+      <div class="tc" id="tc-agregar">
+        <div class="addform">
+          <h4>✏️ Publicar / actualizar mi precio</h4>
+          <div class="egrid2">
+            <div class="field" style="grid-column:1/-1"><label>Nombre del local *</label><input id="a_local" type="text" placeholder="Ej: Carnicería Don Pedro"></div>
+            <div class="field"><label>Ciudad *</label><select id="a_ciudad"><option value="">Seleccioná…</option><option>28 de Julio</option><option>Dolavon</option><option>Gaiman</option><option>Trelew</option><option>Rawson</option></select></div>
+            <div class="field"><label>Precio por kg ($) *</label><input id="a_precio" type="number" placeholder="Ej: 4500"></div>
+            <div class="field" style="grid-column:1/-1"><label>Dirección</label><input id="a_dir" type="text" placeholder="Ej: San Martín 240, Trelew"></div>
+            <div class="field"><label>Teléfono / WhatsApp</label><input id="a_tel" type="text" placeholder="Ej: 2965 123456"></div>
+            <div class="field"><label>Red social / Web</label><input id="a_red" type="text" placeholder="Ej: @milocal"></div>
+          </div>
+          <div class="eacts"><button class="bsave" onclick="agregarPrecio()">✔ Publicar precio</button></div>
+        </div>
+        <p class="tip">💡 <strong>Transparencia:</strong> Tu precio queda visible para toda la comunidad del VIRCH. Si ya existís, se actualiza automáticamente.</p>
+      </div>
+      <div class="tc" id="tc-stats"><div id="statsContent"></div></div>
+      <div class="notice"><span class="dot">●</span><span>Plataforma colaborativa · <span id="noticeFecha"></span></span></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL GLOBAL -->
+<div class="mbg" id="mglobal">
+  <div class="modal" style="max-width:660px">
+    <div class="mtop" style="height:120px;background:linear-gradient(135deg,#111827,#1f2937)">
+      <button class="mx" onclick="document.getElementById('mglobal').classList.remove('open')">✕</button>
+      <div class="mtop-txt"><div class="mey">Nuevo local</div><h2 style="font-size:1.6rem">Registrá tu comercio</h2></div>
+    </div>
+    <div class="mbody">
+      <div class="addform">
+        <h4>Datos del local</h4>
+        <div class="egrid2">
+          <div class="field" style="grid-column:1/-1"><label>Nombre del local *</label><input id="g_local" type="text" placeholder="Ej: Carnicería La Patagona"></div>
+          <div class="field"><label>Ciudad *</label><select id="g_ciudad"><option value="">Seleccioná…</option><option>28 de Julio</option><option>Dolavon</option><option>Gaiman</option><option>Trelew</option><option>Rawson</option></select></div>
+          <div class="field"><label>Corte *</label><select id="g_corte"><option value="">Seleccioná…</option><option value="asado">Asado</option><option value="vacio">Vacío</option><option value="matambre">Matambre</option><option value="tapa">Tapa de Asado</option><option value="cordero">Cordero</option></select></div>
+          <div class="field"><label>Precio por kg ($) *</label><input id="g_precio" type="number" placeholder="4500"></div>
+          <div class="field" style="grid-column:1/-1"><label>Dirección</label><input id="g_dir" type="text" placeholder="Ej: Rivadavia 310"></div>
+          <div class="field"><label>Teléfono / WhatsApp</label><input id="g_tel" type="text" placeholder="Ej: 2965 123456"></div>
+          <div class="field"><label>Red social / Web</label><input id="g_red" type="text" placeholder="Ej: @milocal"></div>
+        </div>
+        <div class="eacts">
+          <button class="bsave" onclick="agregarGlobal()">✔ Publicar</button>
+          <button class="bcanc" onclick="document.getElementById('mglobal').classList.remove('open')">Cancelar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DASHBOARD SECTION -->
+<div id="dashSection" style="display:none">
+
+<!-- DASH HERO -->
+<div class="dash-hero">
+  <div class="dash-hero-in">
+    <div class="dash-hero-left">
+      <div class="dash-eyebrow">📊 Dashboard en vivo</div>
+      <h2 class="dash-h2">Resumen del <em>VIRCH</em></h2>
+      <p class="dash-sub">Datos cargados desde la base Excel · Valle Inferior del Río Chubut</p>
+    </div>
+    <div class="dash-kpis" id="dashKpis"></div>
+  </div>
+</div>
+
+<!-- DASH BODY -->
+<div class="dash-body">
+
+  <!-- MEJORES PRECIOS POR CORTE -->
+  <div class="dash-panel full" id="dashTop5"></div>
+
+  <!-- GRÁFICO COMPARATIVO + TABLA CIUDADES -->
+  <div class="dash-row">
+    <div class="dash-panel" style="flex:1.4">
+      <div class="dp-head"><h3><span>📈</span> Precio promedio por corte</h3></div>
+      <div class="dp-body"><canvas id="chartBarCortes" height="220"></canvas></div>
+    </div>
+    <div class="dash-panel" style="flex:1">
+      <div class="dp-head"><h3><span>🏙</span> Promedio por ciudad</h3></div>
+      <div class="dp-body"><canvas id="chartCiudad" height="220"></canvas></div>
+    </div>
+  </div>
+
+  <!-- TABLA COMPARATIVA -->
+  <div class="dash-panel full">
+    <div class="dp-head"><h3><span>⚖️</span> Precio mínimo por corte y ciudad</h3><span class="dp-badge">Verde = más barato · Rojo = más caro</span></div>
+    <div class="dp-body" style="overflow-x:auto"><table class="dash-comp" id="dashComp"></table></div>
+  </div>
+
+  <!-- DIRECTORIO DE LOCALES -->
+  <div class="dash-panel full">
+    <div class="dp-head"><h3><span>🏪</span> Directorio de locales</h3><span class="dp-badge" id="dashLocalCount">—</span></div>
+    <div class="dp-body"><div class="dash-locales" id="dashLocales"></div></div>
+  </div>
+
+</div>
+<!-- /DASH BODY -->
+
+</div>
+<!-- /DASHBOARD SECTION -->
+
+<!-- LOGIN MODAL -->
+<div class="login-bg" id="loginBg" style="display:none">
+  <div class="login-box">
+    <span class="login-icon">🔐</span>
+    <h2>Acceso de Locales</h2>
+    <p>Ingresá la clave de Menger Club para publicar o editar precios en el VIRCH.</p>
+    <input class="login-input" id="loginInput" type="password" placeholder="••••••••••" maxlength="20"
+      onkeydown="if(event.key==='Enter')verificarClave()">
+    <button class="login-btn" onclick="verificarClave()">🔓 Ingresar</button>
+    <div class="login-error" id="loginError"></div>
+    <button class="login-pub-btn" onclick="cerrarLogin()">Solo quiero ver los precios</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="aportes">
+  <div class="aportes-in">
+    <span class="ap-heart">🤝</span>
+    <h3>Apoyá este proyecto <em>comunitario</em></h3>
+    <p class="ap-p">Menger Club es una plataforma sin fines de lucro al servicio del Valle Inferior del Río Chubut.<br>Tu aporte voluntario sostiene el desarrollo y mantenimiento de esta herramienta.</p>
+    <div class="cbu-box">
+      <div class="cbu-info">
+        <span class="cbu-lbl">CBU · Transferencia bancaria Argentina</span>
+        <span class="cbu-num" id="cbuNum">0270100010036331160017</span>
+      </div>
+      <button class="bcopy" onclick="copiarCBU()">📋 Copiar CBU</button>
+    </div>
+    <div class="ap-formas">
+      <div class="ap-f">💳 <span><strong>Transferencia</strong> bancaria</span></div>
+      <div class="ap-f">📱 <span><strong>Mercado Pago</strong> · CBU</span></div>
+      <div class="ap-f">🏦 <span><strong>Cualquier banco</strong> argentino</span></div>
+    </div>
+    <div class="ap-disc">Aporte 100% voluntario · Cualquier monto es bienvenido · Gracias por apoyar el VIRCH 🙌</div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-in">
+    <div class="footer-logo">
+      <div class="footer-ball">🥩</div>
+      <div><h4>Menger Club</h4><p>Valle Inferior del Río Chubut · Patagonia Argentina</p></div>
+    </div>
+    <div class="footer-copy">Plataforma colaborativa de precios<br><b>28 de Julio · Dolavon · Gaiman · Trelew · Rawson</b></div>
+  </div>
+</footer>
+
+<script>
+// ── SVG ILLUSTRATIONS ── (dibujadas en código, 100% sin internet)
+const SVGS = {
+  asado: `<svg viewBox="0 0 220 170" xmlns="http://www.w3.org/2000/svg">
+    <rect width="220" height="170" fill="#1a0800"/>
+    <rect x="0" y="120" width="220" height="50" fill="#0d0600"/>
+    <!-- parrilla -->
+    <rect x="20" y="110" width="180" height="8" rx="3" fill="#333" opacity=".8"/>
+    <rect x="30" y="95" width="2" height="20" fill="#444"/>
+    <rect x="60" y="95" width="2" height="20" fill="#444"/>
+    <rect x="90" y="95" width="2" height="20" fill="#444"/>
+    <rect x="120" y="95" width="2" height="20" fill="#444"/>
+    <rect x="150" y="95" width="2" height="20" fill="#444"/>
+    <rect x="180" y="95" width="2" height="20" fill="#444"/>
+    <!-- costillas -->
+    <path d="M35,95 Q70,75 110,80 Q150,75 185,95 Q170,105 110,100 Q50,105 35,95Z" fill="#8B2500"/>
+    <path d="M40,90 Q75,72 110,76 Q145,72 180,90" stroke="#A33000" stroke-width="3" fill="none"/>
+    <path d="M45,85 Q80,68 110,72 Q140,68 175,85" stroke="#C44000" stroke-width="2" fill="none"/>
+    <!-- huesos -->
+    <ellipse cx="55" cy="82" rx="5" ry="8" fill="#E8D5B0" transform="rotate(-15,55,82)"/>
+    <ellipse cx="85" cy="78" rx="5" ry="8" fill="#E8D5B0" transform="rotate(-10,85,78)"/>
+    <ellipse cx="115" cy="76" rx="5" ry="8" fill="#E8D5B0"/>
+    <ellipse cx="145" cy="78" rx="5" ry="8" fill="#E8D5B0" transform="rotate(10,145,78)"/>
+    <ellipse cx="170" cy="82" rx="5" ry="8" fill="#E8D5B0" transform="rotate(15,170,82)"/>
+    <!-- grasa dorada -->
+    <path d="M60,88 Q80,82 100,85 Q120,82 140,88" stroke="#D97706" stroke-width="1.5" fill="none" opacity=".7"/>
+    <!-- brasas/fuego -->
+    <ellipse cx="55" cy="135" rx="18" ry="6" fill="#B91C1C" opacity=".7"/>
+    <ellipse cx="110" cy="132" rx="22" ry="7" fill="#D97706" opacity=".6"/>
+    <ellipse cx="165" cy="135" rx="18" ry="6" fill="#B91C1C" opacity=".7"/>
+    <path d="M50,130 Q55,115 60,130" fill="#EF4444" opacity=".8"/>
+    <path d="M105,127 Q112,108 118,127" fill="#F97316" opacity=".8"/>
+    <path d="M160,130 Q165,115 170,130" fill="#EF4444" opacity=".8"/>
+    <!-- humo -->
+    <path d="M55,115 Q58,100 54,85" stroke="#aaa" stroke-width="1" fill="none" opacity=".3"/>
+    <path d="M110,110 Q115,92 109,75" stroke="#aaa" stroke-width="1" fill="none" opacity=".3"/>
+    <!-- texto sutil -->
+    <text x="110" y="162" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#D97706" opacity=".8">ASADO</text>
+  </svg>`,
+
+  vacio: `<svg viewBox="0 0 220 170" xmlns="http://www.w3.org/2000/svg">
+    <rect width="220" height="170" fill="#0f0a06"/>
+    <rect x="0" y="115" width="220" height="55" fill="#0a0600"/>
+    <!-- tabla de madera -->
+    <rect x="15" y="105" width="190" height="12" rx="3" fill="#5C3A1A"/>
+    <rect x="20" y="107" width="180" height="2" rx="1" fill="#7B4F25" opacity=".5"/>
+    <!-- corte vacío -->
+    <path d="M30,105 Q50,60 90,50 Q130,42 170,55 Q200,65 195,105Z" fill="#7B1A00"/>
+    <!-- veteado grasa -->
+    <path d="M60,90 Q90,72 130,75 Q160,72 190,85" stroke="#C44B00" stroke-width="4" fill="none" opacity=".6"/>
+    <path d="M40,98 Q80,82 120,84 Q155,82 190,95" stroke="#A33A00" stroke-width="3" fill="none" opacity=".5"/>
+    <!-- vetas blancas (grasa intramuscular) -->
+    <path d="M70,85 Q95,78 115,80" stroke="#FFDDC0" stroke-width="1.5" fill="none" opacity=".5"/>
+    <path d="M90,92 Q110,86 135,88" stroke="#FFDDC0" stroke-width="1.5" fill="none" opacity=".4"/>
+    <path d="M55,95 Q75,90 95,92" stroke="#FFDDC0" stroke-width="1" fill="none" opacity=".4"/>
+    <!-- borde dorado asado -->
+    <path d="M30,105 Q50,60 90,50 Q130,42 170,55 Q200,65 195,105" stroke="#C05A00" stroke-width="3" fill="none"/>
+    <!-- jugo -->
+    <ellipse cx="130" cy="108" rx="20" ry="4" fill="#8B2500" opacity=".5"/>
+    <!-- cuchillo decorativo -->
+    <rect x="195" y="50" width="4" height="60" rx="2" fill="#888" opacity=".7"/>
+    <path d="M197,50 L201,65 L199,65Z" fill="#aaa" opacity=".8"/>
+    <rect x="196" y="108" width="6" height="8" rx="1" fill="#5C3A1A" opacity=".8"/>
+    <text x="110" y="162" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#D97706" opacity=".8">VACÍO</text>
+  </svg>`,
+
+  matambre: `<svg viewBox="0 0 220 170" xmlns="http://www.w3.org/2000/svg">
+    <rect width="220" height="170" fill="#080d08"/>
+    <rect x="0" y="118" width="220" height="52" fill="#050a05"/>
+    <!-- plato/tabla -->
+    <ellipse cx="110" cy="118" rx="95" ry="12" fill="#3B2A1A" opacity=".6"/>
+    <!-- matambre arrollado - vista lateral -->
+    <ellipse cx="110" cy="95" rx="75" ry="28" fill="#6B1A00"/>
+    <!-- capas del arrollado -->
+    <path d="M40,95 Q75,80 110,85 Q145,80 180,95 Q145,100 110,105 Q75,100 40,95Z" fill="#7B2200"/>
+    <path d="M45,93 Q80,82 110,86 Q140,82 175,93" stroke="#8B3300" stroke-width="2" fill="none" opacity=".7"/>
+    <!-- relleno visible -->
+    <ellipse cx="55" cy="95" rx="10" ry="8" fill="#4A8A20" opacity=".6"/>
+    <ellipse cx="55" cy="95" rx="7" ry="5" fill="#5A9A25" opacity=".7"/>
+    <ellipse cx="165" cy="95" rx="10" ry="8" fill="#4A8A20" opacity=".6"/>
+    <ellipse cx="165" cy="95" rx="7" ry="5" fill="#5A9A25" opacity=".7"/>
+    <!-- espiral del arrollado -->
+    <path d="M72,90 Q90,82 110,84 Q130,82 148,90 Q130,96 110,98 Q90,96 72,90Z" fill="#8B2A00" opacity=".8"/>
+    <path d="M82,88 Q100,83 110,84 Q120,83 138,88" stroke="#C05000" stroke-width="1.5" fill="none" opacity=".6"/>
+    <!-- pabilo/hilo de atado -->
+    <line x1="75" y1="78" x2="75" y2="112" stroke="#C4A265" stroke-width="1.5" opacity=".7"/>
+    <line x1="110" y1="75" x2="110" y2="115" stroke="#C4A265" stroke-width="1.5" opacity=".7"/>
+    <line x1="145" y1="78" x2="145" y2="112" stroke="#C4A265" stroke-width="1.5" opacity=".7"/>
+    <!-- hojitas decorativas -->
+    <path d="M90,68 Q95,58 100,68 Q95,72 90,68Z" fill="#2D6A10" opacity=".8"/>
+    <path d="M115,65 Q120,55 125,65 Q120,70 115,65Z" fill="#2D6A10" opacity=".8"/>
+    <text x="110" y="162" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#D97706" opacity=".8">MATAMBRE</text>
+  </svg>`,
+
+  tapa: `<svg viewBox="0 0 220 170" xmlns="http://www.w3.org/2000/svg">
+    <rect width="220" height="170" fill="#120800"/>
+    <rect x="0" y="115" width="220" height="55" fill="#0a0500"/>
+    <!-- tabla de madera oscura -->
+    <rect x="10" y="108" width="200" height="14" rx="4" fill="#4A2E12"/>
+    <rect x="15" y="110" width="190" height="3" rx="1" fill="#6B4520" opacity=".4"/>
+    <!-- tapa de asado - forma característica -->
+    <path d="M25,108 Q30,55 75,42 Q110,35 150,42 Q190,52 200,108Z" fill="#6B1500"/>
+    <!-- capa de grasa superior característica de la tapa -->
+    <path d="M25,108 Q30,60 75,50 Q110,44 150,50 Q185,58 200,108 Q180,115 110,118 Q45,115 25,108Z" fill="#E8C87A" opacity=".25"/>
+    <path d="M28,105 Q35,62 75,52 Q110,46 148,52 Q183,60 198,105" stroke="#D4A830" stroke-width="3" fill="none" opacity=".4"/>
+    <!-- costras y textura -->
+    <path d="M50,95 Q70,80 100,78 Q130,76 160,82 Q175,88 180,100" stroke="#8B2200" stroke-width="4" fill="none" opacity=".7"/>
+    <path d="M40,100 Q65,87 100,85 Q135,83 165,90" stroke="#6B1A00" stroke-width="3" fill="none" opacity=".6"/>
+    <!-- veteado marmolado -->
+    <path d="M60,90 Q80,82 105,84" stroke="#FFDDAA" stroke-width="1.5" fill="none" opacity=".35"/>
+    <path d="M90,96 Q115,88 140,90" stroke="#FFDDAA" stroke-width="1.5" fill="none" opacity=".3"/>
+    <!-- pequeño hueso inferior -->
+    <rect x="98" y="100" width="24" height="6" rx="3" fill="#E8D5A0" opacity=".6"/>
+    <ellipse cx="98" cy="103" rx="5" ry="6" fill="#E8D5A0" opacity=".7"/>
+    <ellipse cx="122" cy="103" rx="5" ry="6" fill="#E8D5A0" opacity=".7"/>
+    <!-- gotas de jugo -->
+    <ellipse cx="85" cy="111" rx="6" ry="2" fill="#8B2500" opacity=".5"/>
+    <ellipse cx="140" cy="112" rx="5" ry="2" fill="#8B2500" opacity=".5"/>
+    <text x="110" y="162" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#D97706" opacity=".8">TAPA DE ASADO</text>
+  </svg>`,
+
+  cordero: `<svg viewBox="0 0 220 170" xmlns="http://www.w3.org/2000/svg">
+    <rect width="220" height="170" fill="#0a0f14"/>
+    <!-- cielo patagónico -->
+    <rect x="0" y="0" width="220" height="85" fill="#0f1a2e"/>
+    <circle cx="30" cy="20" r="2" fill="white" opacity=".6"/>
+    <circle cx="80" cy="12" r="1.5" fill="white" opacity=".5"/>
+    <circle cx="150" cy="18" r="1" fill="white" opacity=".4"/>
+    <circle cx="190" cy="8" r="2" fill="white" opacity=".5"/>
+    <!-- montañas lejanas -->
+    <path d="M0,85 Q30,55 60,70 Q90,45 120,65 Q150,40 180,62 Q200,50 220,68 L220,90 L0,90Z" fill="#1a2a3a" opacity=".8"/>
+    <!-- suelo/estepa -->
+    <rect x="0" y="88" width="220" height="82" fill="#1a1205"/>
+    <path d="M0,90 Q55,82 110,88 Q165,82 220,90" fill="#251A08" opacity=".6"/>
+    <!-- asador en cruz - palo vertical -->
+    <rect x="108" y="30" width="4" height="120" rx="2" fill="#5C3A1A"/>
+    <!-- palo horizontal -->
+    <rect x="45" y="65" width="130" height="4" rx="2" fill="#5C3A1A"/>
+    <!-- cordero abierto al asador -->
+    <!-- cuerpo -->
+    <ellipse cx="110" cy="90" rx="50" ry="22" fill="#8B3500"/>
+    <!-- cabeza forma -->
+    <ellipse cx="68" cy="78" rx="12" ry="10" fill="#7B2A00"/>
+    <!-- patas -->
+    <rect x="75" y="100" width="6" height="18" rx="3" fill="#6B2000" transform="rotate(-8,75,100)"/>
+    <rect x="93" y="103" width="6" height="16" rx="3" fill="#6B2000"/>
+    <rect x="125" y="103" width="6" height="16" rx="3" fill="#6B2000"/>
+    <rect x="143" y="100" width="6" height="18" rx="3" fill="#6B2000" transform="rotate(8,143,100)"/>
+    <!-- textura asado -->
+    <path d="M70,85 Q95,75 125,78 Q148,75 165,85" stroke="#C05000" stroke-width="2" fill="none" opacity=".6"/>
+    <path d="M75,92 Q100,83 125,86 Q148,83 160,92" stroke="#A03500" stroke-width="2" fill="none" opacity=".5"/>
+    <!-- costillas visibles -->
+    <line x1="88" y1="76" x2="85" y2="100" stroke="#3A1500" stroke-width="1.5" opacity=".6"/>
+    <line x1="100" y1="73" x2="97" y2="100" stroke="#3A1500" stroke-width="1.5" opacity=".6"/>
+    <line x1="112" y1="72" x2="110" y2="100" stroke="#3A1500" stroke-width="1.5" opacity=".6"/>
+    <line x1="124" y1="73" x2="123" y2="100" stroke="#3A1500" stroke-width="1.5" opacity=".6"/>
+    <line x1="136" y1="75" x2="137" y2="100" stroke="#3A1500" stroke-width="1.5" opacity=".6"/>
+    <!-- brasas en el suelo -->
+    <ellipse cx="110" cy="115" rx="55" ry="8" fill="#7B1C1C" opacity=".5"/>
+    <path d="M75,112 Q83,100 90,112" fill="#EF4444" opacity=".7"/>
+    <path d="M105,110 Q113,97 120,110" fill="#F97316" opacity=".7"/>
+    <path d="M130,112 Q138,100 145,112" fill="#EF4444" opacity=".6"/>
+    <text x="110" y="162" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#D97706" opacity=".8">CORDERO</text>
+  </svg>`
+};
+
+// SVG para el modal header (versión más grande)
+const SVGS_BIG = {
+  asado: `<svg viewBox="0 0 840 260" xmlns="http://www.w3.org/2000/svg">
+    <rect width="840" height="260" fill="#1a0800"/>
+    <ellipse cx="420" cy="130" rx="500" ry="200" fill="#6B1200" opacity=".3"/>
+    <rect x="0" y="190" width="840" height="70" fill="#0d0500"/>
+    ${Array.from({length:10},(_,i)=>`<rect x="${60+i*74}" y="175" width="3" height="30" fill="#333" opacity=".7"/>`).join('')}
+    <rect x="30" y="172" width="780" height="10" rx="4" fill="#2a2a2a"/>
+    <path d="M60,172 Q200,130 420,138 Q640,130 780,172 Q700,190 420,196 Q140,190 60,172Z" fill="#7B2000"/>
+    ${Array.from({length:6},(_,i)=>`<ellipse cx="${120+i*120}" cy="${148-i%2*10}" rx="9" ry="14" fill="#E8D5B0" transform="rotate(${-15+i*5},${120+i*120},${148-i%2*10})"/>`).join('')}
+    <path d="M100,165 Q250,148 420,152 Q590,148 740,165" stroke="#C44000" stroke-width="4" fill="none" opacity=".6"/>
+    ${Array.from({length:4},(_,i)=>`<ellipse cx="${150+i*180}" cy="${220+i%2*5}" rx="28" ry="9" fill="#B91C1C" opacity=".6"/>`).join('')}
+    ${Array.from({length:4},(_,i)=>`<path d="M${145+i*180},215 Q${155+i*180},190 ${165+i*180},215" fill="#F97316" opacity=".8"/>`).join('')}
+    <text x="420" y="248" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#D97706" opacity=".6" letter-spacing="5">ASADO · COSTILLAR VACUNO · VIRCH</text>
+  </svg>`,
+  vacio: `<svg viewBox="0 0 840 260" xmlns="http://www.w3.org/2000/svg">
+    <rect width="840" height="260" fill="#0f0a06"/>
+    <rect x="0" y="190" width="840" height="70" fill="#0a0600"/>
+    <rect x="20" y="178" width="800" height="18" rx="5" fill="#4A2E12"/>
+    <path d="M50,178 Q180,105 420,115 Q660,105 800,178 L810,195 L30,195Z" fill="#7B1A00"/>
+    <path d="M60,172 Q200,108 420,116 Q640,108 790,172" stroke="#C05A00" stroke-width="5" fill="none"/>
+    <path d="M80,158 Q250,115 420,122 Q590,115 770,158" stroke="#D4703A" stroke-width="3" fill="none" opacity=".5"/>
+    ${Array.from({length:8},(_,i)=>`<path d="M${100+i*90},${150-i%3*8} Q${140+i*90},${135-i%3*5} ${165+i*90},${148-i%3*6}" stroke="#FFDDC0" stroke-width="2" fill="none" opacity=".35"/>`).join('')}
+    <text x="420" y="248" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#D97706" opacity=".6" letter-spacing="5">VACÍO · CORTE LATERAL · VIRCH</text>
+  </svg>`,
+  matambre: `<svg viewBox="0 0 840 260" xmlns="http://www.w3.org/2000/svg">
+    <rect width="840" height="260" fill="#080d08"/>
+    <rect x="0" y="185" width="840" height="75" fill="#050a05"/>
+    <ellipse cx="420" cy="185" rx="380" ry="40" fill="#3B2A1A" opacity=".5"/>
+    <ellipse cx="420" cy="140" rx="290" ry="60" fill="#6B1A00"/>
+    <path d="M140,140 Q280,110 420,118 Q560,110 700,140 Q560,158 420,165 Q280,158 140,140Z" fill="#7B2200"/>
+    ${Array.from({length:5},(_,i)=>`<ellipse cx="${190+i*110}" cy="140" rx="18" ry="14" fill="#4A8A20" opacity=".55"/>`).join('')}
+    ${Array.from({length:4},(_,i)=>`<line x1="${240+i*105}" y1="90" x2="${240+i*105}" y2="185" stroke="#C4A265" stroke-width="2.5" opacity=".6"/>`).join('')}
+    <path d="M180,128 Q300,112 420,116 Q540,112 660,128" stroke="#C05000" stroke-width="3" fill="none" opacity=".6"/>
+    <text x="420" y="248" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#D97706" opacity=".6" letter-spacing="5">MATAMBRE · FALDA VACUNA · VIRCH</text>
+  </svg>`,
+  tapa: `<svg viewBox="0 0 840 260" xmlns="http://www.w3.org/2000/svg">
+    <rect width="840" height="260" fill="#120800"/>
+    <rect x="0" y="185" width="840" height="75" fill="#0a0500"/>
+    <rect x="15" y="178" width="810" height="20" rx="5" fill="#4A2E12"/>
+    <path d="M50,178 Q100,80 250,60 Q420,42 590,60 Q740,78 800,178Z" fill="#6B1500"/>
+    <path d="M55,178 Q105,85 250,66 Q420,48 590,66 Q735,83 795,178 Q720,198 420,206 Q120,198 55,178Z" fill="#D4A830" opacity=".2"/>
+    <path d="M60,172 Q115,88 250,68 Q420,52 590,68 Q730,86 788,172" stroke="#D4A830" stroke-width="4" fill="none" opacity=".35"/>
+    <path d="M100,155 Q200,118 350,112 Q500,108 640,118 Q720,130 760,155" stroke="#8B2200" stroke-width="5" fill="none" opacity=".6"/>
+    <rect x="385" y="148" width="80" height="14" rx="6" fill="#E8D5A0" opacity=".5"/>
+    <ellipse cx="385" cy="155" rx="12" ry="14" fill="#E8D5A0" opacity=".6"/>
+    <ellipse cx="465" cy="155" rx="12" ry="14" fill="#E8D5A0" opacity=".6"/>
+    <text x="420" y="248" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#D97706" opacity=".6" letter-spacing="5">TAPA DE ASADO · VIRCH</text>
+  </svg>`,
+  cordero: `<svg viewBox="0 0 840 260" xmlns="http://www.w3.org/2000/svg">
+    <rect width="840" height="260" fill="#0a0f14"/>
+    <rect x="0" y="0" width="840" height="140" fill="#0f1a2e"/>
+    ${Array.from({length:20},(_,i)=>`<circle cx="${20+i*42}" cy="${10+Math.sin(i)*15}" r="${1+i%3}" fill="white" opacity="${.3+i%4*.1}"/>`).join('')}
+    <path d="M0,140 Q105,100 210,120 Q315,90 420,115 Q525,88 630,112 Q735,90 840,115 L840,155 L0,155Z" fill="#1a2a3a" opacity=".7"/>
+    <rect x="0" y="148" width="840" height="112" fill="#1a1205"/>
+    <rect x="408" y="40" width="10" height="200" rx="4" fill="#5C3A1A"/>
+    <rect x="150" y="108" width="540" height="10" rx="4" fill="#5C3A1A"/>
+    <ellipse cx="420" cy="155" rx="170" ry="40" fill="#8B3500"/>
+    <ellipse cx="255" cy="135" rx="38" ry="30" fill="#7B2A00"/>
+    ${[285,335,390,445,500,555].map((x,i)=>`<line x1="${x}" y1="128" x2="${x+i%2*3-1}" y2="180" stroke="#3A1500" stroke-width="2.5" opacity=".6"/>`).join('')}
+    <path d="M260,145 Q350,122 420,128 Q490,122 570,145" stroke="#C05000" stroke-width="3.5" fill="none" opacity=".6"/>
+    <ellipse cx="420" cy="198" rx="190" ry="16" fill="#7B1C1C" opacity=".45"/>
+    ${[280,360,420,480,560].map(x=>`<path d="M${x-10},192 Q${x},172 ${x+10},192" fill="#F97316" opacity=".7"/>`).join('')}
+    <text x="420" y="248" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#D97706" opacity=".6" letter-spacing="5">CORDERO PATAGÓNICO · VIRCH</text>
+  </svg>`
+};
+
+// ── DATOS ──
+const META=[
+  {id:'asado',    nombre:'Asado',         sub:'Costillar vacuno',      emoji:'🥩'},
+  {id:'vacio',    nombre:'Vacío',         sub:'Corte lateral vacuno',  emoji:'🍖'},
+  {id:'matambre', nombre:'Matambre',      sub:'Falda fina vacuna',     emoji:'🔪'},
+  {id:'tapa',     nombre:'Tapa de Asado', sub:'Tapa costillar vacuno', emoji:'🥩'},
+  {id:'cordero',  nombre:'Cordero',       sub:'Cordero patagónico',    emoji:'🐑'},
+];
+const CIUDADES=['28 de Julio','Dolavon','Gaiman','Trelew','Rawson'];
+const DEFAULT={
+  asado:[
+    {local:'Carnicería Don Pedro',   ciudad:'Trelew',      precio:4200,dir:'San Martín 240, Trelew',        tel:'2965 421000',red:'@donpedrocarnes'},
+    {local:'Carnes del VIRCH',       ciudad:'Dolavon',     precio:4250,dir:'Av. Libertad 88, Dolavon',      tel:'2965 461200',red:''},
+    {local:'La Estancia',            ciudad:'Rawson',      precio:4350,dir:'Belgrano 115, Rawson',          tel:'2965 482200',red:'@laestancia_rawson'},
+    {local:'Carnicería El Ñandú',    ciudad:'Rawson',      precio:4400,dir:'Moreno 200, Rawson',            tel:'2965 484400',red:''},
+    {local:'El Gaucho',              ciudad:'Gaiman',      precio:4500,dir:'Tello 88, Gaiman',              tel:'2965 491100',red:'@elgaucho_gaiman'},
+    {local:'Mercado Central Trelew', ciudad:'Trelew',      precio:4550,dir:'Mitre 780, Trelew',             tel:'2965 433000',red:'@mercadocentral'},
+    {local:'Frigorífico del Valle',  ciudad:'Dolavon',     precio:4650,dir:'Ruta 25 km 1, Dolavon',         tel:'2965 461500',red:''},
+    {local:'La Parrilla del Sur',    ciudad:'Gaiman',      precio:4700,dir:'9 de Julio 12, Gaiman',         tel:'2965 492200',red:'@parrillasur'},
+    {local:'Carnes Patagónicas',     ciudad:'28 de Julio', precio:4800,dir:'Roca 55, 28 de Julio',          tel:'2965 472000',red:'@carnespatagonicas'},
+    {local:'Distribuidora Chubut',   ciudad:'Trelew',      precio:4900,dir:'Fontana 320, Trelew',           tel:'2965 435500',red:''},
+  ],
+  vacio:[
+    {local:'Carnes del VIRCH',       ciudad:'Dolavon',     precio:3750,dir:'Av. Libertad 88, Dolavon',      tel:'2965 461200',red:''},
+    {local:'Carnicería Don Pedro',   ciudad:'Trelew',      precio:3800,dir:'San Martín 240, Trelew',        tel:'2965 421000',red:'@donpedrocarnes'},
+    {local:'Carnicería El Ñandú',    ciudad:'Rawson',      precio:3900,dir:'Moreno 200, Rawson',            tel:'2965 484400',red:''},
+    {local:'El Gaucho',              ciudad:'Gaiman',      precio:3950,dir:'Tello 88, Gaiman',              tel:'2965 491100',red:'@elgaucho_gaiman'},
+    {local:'Mercado Central Trelew', ciudad:'Trelew',      precio:4050,dir:'Mitre 780, Trelew',             tel:'2965 433000',red:'@mercadocentral'},
+    {local:'Frigorífico del Valle',  ciudad:'Dolavon',     precio:4100,dir:'Ruta 25 km 1, Dolavon',         tel:'2965 461500',red:''},
+    {local:'El Campero',             ciudad:'Gaiman',      precio:4150,dir:'Brown 44, Gaiman',              tel:'2965 493300',red:''},
+    {local:'La Estancia',            ciudad:'Rawson',      precio:4200,dir:'Belgrano 115, Rawson',          tel:'2965 482200',red:'@laestancia_rawson'},
+    {local:'Carnes Patagónicas',     ciudad:'28 de Julio', precio:4350,dir:'Roca 55, 28 de Julio',          tel:'2965 472000',red:'@carnespatagonicas'},
+    {local:'La Patagona',            ciudad:'Trelew',      precio:4450,dir:'Lewis Jones 110, Trelew',       tel:'2965 437700',red:'@lapatagona'},
+  ],
+  matambre:[
+    {local:'El Gaucho',              ciudad:'Gaiman',      precio:3500,dir:'Tello 88, Gaiman',              tel:'2965 491100',red:'@elgaucho_gaiman'},
+    {local:'Carnicería El Ñandú',    ciudad:'Rawson',      precio:3600,dir:'Moreno 200, Rawson',            tel:'2965 484400',red:''},
+    {local:'Carnicería Don Pedro',   ciudad:'Trelew',      precio:3650,dir:'San Martín 240, Trelew',        tel:'2965 421000',red:'@donpedrocarnes'},
+    {local:'Carnes del VIRCH',       ciudad:'Dolavon',     precio:3700,dir:'Av. Libertad 88, Dolavon',      tel:'2965 461200',red:''},
+    {local:'La Estancia',            ciudad:'Rawson',      precio:3750,dir:'Belgrano 115, Rawson',          tel:'2965 482200',red:'@laestancia_rawson'},
+    {local:'Mercado Norte',          ciudad:'Trelew',      precio:3850,dir:'Chacabuco 450, Trelew',         tel:'2965 436600',red:''},
+    {local:'Carnes Patagónicas',     ciudad:'28 de Julio', precio:3900,dir:'Roca 55, 28 de Julio',          tel:'2965 472000',red:'@carnespatagonicas'},
+    {local:'Frigorífico Rawson',     ciudad:'Rawson',      precio:3950,dir:'Av. San Martín 600, Rawson',    tel:'2965 486600',red:''},
+    {local:'Frigorífico del Valle',  ciudad:'Dolavon',     precio:4000,dir:'Ruta 25 km 1, Dolavon',         tel:'2965 461500',red:''},
+    {local:'La Patagona',            ciudad:'Trelew',      precio:4100,dir:'Lewis Jones 110, Trelew',       tel:'2965 437700',red:'@lapatagona'},
+  ],
+  tapa:[
+    {local:'La Estancia',            ciudad:'Rawson',      precio:3900,dir:'Belgrano 115, Rawson',          tel:'2965 482200',red:'@laestancia_rawson'},
+    {local:'Carnicería El Ñandú',    ciudad:'Rawson',      precio:3980,dir:'Moreno 200, Rawson',            tel:'2965 484400',red:''},
+    {local:'Carnicería Don Pedro',   ciudad:'Trelew',      precio:4050,dir:'San Martín 240, Trelew',        tel:'2965 421000',red:'@donpedrocarnes'},
+    {local:'El Campero',             ciudad:'Gaiman',      precio:4080,dir:'Brown 44, Gaiman',              tel:'2965 493300',red:''},
+    {local:'El Gaucho',              ciudad:'Gaiman',      precio:4150,dir:'Tello 88, Gaiman',              tel:'2965 491100',red:'@elgaucho_gaiman'},
+    {local:'Mercado Central Trelew', ciudad:'Trelew',      precio:4200,dir:'Mitre 780, Trelew',             tel:'2965 433000',red:'@mercadocentral'},
+    {local:'Frigorífico del Valle',  ciudad:'Dolavon',     precio:4300,dir:'Ruta 25 km 1, Dolavon',         tel:'2965 461500',red:''},
+    {local:'Carnes del VIRCH',       ciudad:'Dolavon',     precio:4350,dir:'Av. Libertad 88, Dolavon',      tel:'2965 461200',red:''},
+    {local:'Carnes Patagónicas',     ciudad:'28 de Julio', precio:4450,dir:'Roca 55, 28 de Julio',          tel:'2965 472000',red:'@carnespatagonicas'},
+    {local:'Distribuidora Chubut',   ciudad:'Trelew',      precio:4600,dir:'Fontana 320, Trelew',           tel:'2965 435500',red:''},
+  ],
+  cordero:[
+    {local:'Carnes Patagónicas',     ciudad:'28 de Julio', precio:5200,dir:'Roca 55, 28 de Julio',          tel:'2965 472000',red:'@carnespatagonicas'},
+    {local:'Carnes del VIRCH',       ciudad:'Dolavon',     precio:5300,dir:'Av. Libertad 88, Dolavon',      tel:'2965 461200',red:''},
+    {local:'El Gaucho',              ciudad:'Gaiman',      precio:5400,dir:'Tello 88, Gaiman',              tel:'2965 491100',red:'@elgaucho_gaiman'},
+    {local:'El Campero',             ciudad:'Gaiman',      precio:5450,dir:'Brown 44, Gaiman',              tel:'2965 493300',red:''},
+    {local:'Frigorífico del Valle',  ciudad:'Dolavon',     precio:5500,dir:'Ruta 25 km 1, Dolavon',         tel:'2965 461500',red:''},
+    {local:'Frigorífico Rawson',     ciudad:'Rawson',      precio:5600,dir:'Av. San Martín 600, Rawson',    tel:'2965 486600',red:''},
+    {local:'La Estancia',            ciudad:'Rawson',      precio:5700,dir:'Belgrano 115, Rawson',          tel:'2965 482200',red:'@laestancia_rawson'},
+    {local:'La Parrilla del Sur',    ciudad:'Gaiman',      precio:5800,dir:'9 de Julio 12, Gaiman',         tel:'2965 492200',red:'@parrillasur'},
+    {local:'Carnicería Don Pedro',   ciudad:'Trelew',      precio:5900,dir:'San Martín 240, Trelew',        tel:'2965 421000',red:'@donpedrocarnes'},
+    {local:'Mercado Central Trelew', ciudad:'Trelew',      precio:6100,dir:'Mitre 780, Trelew',             tel:'2965 433000',red:'@mercadocentral'},
+  ],
+};
+
+const SK='menger_v5';
+function load(){try{const r=localStorage.getItem(SK);return r?JSON.parse(r):dc(DEFAULT)}catch(e){return dc(DEFAULT)}}
+function save(d){localStorage.setItem(SK,JSON.stringify(d));localStorage.setItem(SK+'_ts',new Date().toLocaleString('es-AR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}))}
+function getFecha(){return localStorage.getItem(SK+'_ts')||'Sin actualizar'}
+function dc(o){return JSON.parse(JSON.stringify(o))}
+let DB=load(),MPid=null,MCiudad='',FGlobal='';
+
+function updateStats(){
+  const all=Object.values(DB).flat();
+  document.getElementById('sLocales').textContent=new Set(all.map(x=>x.local+'|'+x.ciudad)).size;
+  document.getElementById('sPrecios').textContent=all.length;
+}
+
+function svgUrl(id){
+  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(SVGS[id]);
+}
+
+function renderStrip(){
+  const strip=document.getElementById('strip');
+  strip.innerHTML='';
+  META.forEach(p=>{
+    const precios=DB[p.id]||[];
+    const min=precios.length?Math.min(...precios.map(x=>x.precio)):null;
+    const tile=document.createElement('div');
+    tile.className='ctile';
+    tile.onclick=()=>abrirModal(p.id);
+    tile.innerHTML=`
+      <svg class="ctile-art" viewBox="0 0 220 170" xmlns="http://www.w3.org/2000/svg">${SVGS[p.id].replace(/<svg[^>]*>/,'').replace('</svg>','')}</svg>
+      <div class="ctile-badge">ver precios</div>
+      ${min?`<div class="ctile-price">desde $${min.toLocaleString('es-AR')}</div>`:''}
+      <div class="ctile-lbl"><span>${p.sub}</span><strong>${p.nombre}</strong></div>`;
+    strip.appendChild(tile);
+  });
+}
+
+function renderGrid(){
+  updateStats();
+  const g=document.getElementById('grid');
+  g.innerHTML='';
+  META.forEach(p=>{
+    let precios=DB[p.id]||[];
+    if(FGlobal)precios=precios.filter(x=>x.ciudad===FGlobal);
+    const sorted=[...precios].sort((a,b)=>a.precio-b.precio);
+    const min=sorted[0];
+    const d=document.createElement('div');
+    d.className='card';
+    d.onclick=()=>abrirModal(p.id);
+    d.innerHTML=`
+      <div class="card-img">
+        <svg class="card-art" viewBox="0 0 220 170" xmlns="http://www.w3.org/2000/svg">${SVGS[p.id].replace(/<svg[^>]*>/,'').replace('</svg>','')}</svg>
+        <div class="card-shade"></div>
+        <div class="card-hl"><span>Ver precios</span><small>${precios.length} local${precios.length!==1?'es':''}</small></div>
+        <div class="cbadge">${p.emoji} ${p.nombre} · ${p.sub}</div>
+      </div>
+      <div class="card-body">
+        <h3>${p.nombre}</h3>
+        <div class="card-sub">${p.sub}</div>
+        <div class="card-foot">
+          <div class="pfrom"><span class="dsd">desde</span><span class="val">${min?'$'+min.precio.toLocaleString('es-AR'):'—'}</span><span class="kg">/kg</span></div>
+          <span class="nloc">${precios.length} locales</span>
+        </div>
+      </div>`;
+    g.appendChild(d);
+  });
+}
+
+function filtrar(c,btn){
+  FGlobal=c;
+  document.querySelectorAll('.pill').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');renderGrid();
+}
+
+function abrirModal(pid){
+  MPid=pid;MCiudad='';
+  const m=META.find(p=>p.id===pid);
+  // SVG grande en modal
+  document.getElementById('mArt').innerHTML=SVGS_BIG[pid].replace(/<svg[^>]*>/,'').replace('</svg>','');
+  document.getElementById('mTitulo').childNodes[0].nodeValue=m.nombre+' ';
+  document.getElementById('mSub').textContent=m.sub;
+  document.getElementById('rkFecha').textContent=getFecha();
+  document.getElementById('noticeFecha').textContent=getFecha();
+  switchTab('precios',document.querySelector('.tb'));
+  renderChips();renderLista();
+  document.getElementById('mbg').classList.add('open');
+}
+function cerrarModal(){document.getElementById('mbg').classList.remove('open')}
+document.getElementById('mbg').addEventListener('click',e=>{if(e.target===e.currentTarget)cerrarModal()});
+document.getElementById('mglobal').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.classList.remove('open')});
+
+function switchTab(n,btn){
+  document.querySelectorAll('.tb').forEach(b=>b.classList.remove('on'));
+  document.querySelectorAll('.tc').forEach(c=>c.classList.remove('on'));
+  if(btn)btn.classList.add('on');
+  document.getElementById('tc-'+n).classList.add('on');
+  if(n==='stats')renderStats();
+}
+
+function renderChips(){
+  const c=document.getElementById('mChips');
+  c.innerHTML=`<button class="chip on" onclick="filtrarCiudad('',this)">Todas</button>`;
+  CIUDADES.forEach(ci=>{
+    const cnt=(DB[MPid]||[]).filter(x=>x.ciudad===ci).length;
+    if(!cnt)return;
+    c.innerHTML+=`<button class="chip" onclick="filtrarCiudad('${ci}',this)">${ci} (${cnt})</button>`;
+  });
+}
+function filtrarCiudad(c,btn){
+  MCiudad=c;
+  document.querySelectorAll('#mChips .chip').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');renderLista();
+}
+
+function renderLista(){
+  let arr=[...(DB[MPid]||[])];
+  if(MCiudad)arr=arr.filter(x=>x.ciudad===MCiudad);
+  arr.sort((a,b)=>a.precio-b.precio);
+  const lista=document.getElementById('pLista');
+  document.getElementById('rkCount').textContent=`${arr.length} precio${arr.length!==1?'s':''} publicado${arr.length!==1?'s':''}`;
+  if(!arr.length){lista.innerHTML=`<div class="empty"><div class="ei">🔍</div><p>No hay precios para esta ciudad todavía.<br>¡Sé el primero en publicar!</p></div>`;return}
+  lista.innerHTML='';
+  arr.forEach((item,rank)=>{
+    const ri=DB[MPid].indexOf(item);
+    const rc=rank===0?'r1':rank===1?'r2':rank===2?'r3':'';
+    const tagDir=item.dir?`<span class="tag">📍 ${item.dir}</span>`:'';
+    const tagTel=item.tel?`<span class="tag"><a href="tel:${item.tel.replace(/\s/g,'')}">📞 ${item.tel}</a></span>`:'';
+    const tagRed=item.red?`<span class="tag"><a href="${item.red.startsWith('http')?item.red:'https://instagram.com/'+item.red.replace('@','')}" target="_blank" rel="noopener">🌐 ${item.red}</a></span>`:'';
+    const row=document.createElement('div');
+    row.className=`prow ${rc}`;
+    row.innerHTML=`
+      <div class="rnum">${rank+1}</div>
+      <div class="rlocal">
+        <div class="nom">${item.local}</div>
+        <div class="meta"><span class="tag">🏙 ${item.ciudad}</span>${tagDir}${tagTel}${tagRed}</div>
+      </div>
+      <div class="rprecio">$${item.precio.toLocaleString('es-AR')}<sup>/kg</sup></div>
+      <div class="row-btns">
+        <button class="ebtn" onclick="toggleEdit(${ri},event)">✏️</button>
+        <button class="dbtn" onclick="eliminar(${ri},event)">🗑</button>
+      </div>`;
+    lista.appendChild(row);
+    const ed=document.createElement('div');
+    ed.id=`ied_${MPid}_${ri}`;ed.className='ied';
+    ed.innerHTML=`
+      <div class="ied-title">✏️ Editando: ${item.local}</div>
+      <div class="egrid2">
+        <div class="field" style="grid-column:1/-1"><label>Nombre del local</label><input id="e_nom_${ri}" value="${esc(item.local)}"></div>
+        <div class="field"><label>Ciudad</label><select id="e_ciu_${ri}">${CIUDADES.map(c=>`<option${c===item.ciudad?' selected':''}>${c}</option>`).join('')}</select></div>
+        <div class="field"><label>Precio $/kg *</label><input id="e_pre_${ri}" type="number" value="${item.precio}"></div>
+        <div class="field" style="grid-column:1/-1"><label>Dirección</label><input id="e_dir_${ri}" value="${esc(item.dir||'')}"></div>
+        <div class="field"><label>Teléfono / WhatsApp</label><input id="e_tel_${ri}" value="${esc(item.tel||'')}"></div>
+        <div class="field"><label>Red social / Web</label><input id="e_red_${ri}" value="${esc(item.red||'')}"></div>
+      </div>
+      <div class="eacts">
+        <button class="bsave" onclick="guardarEdit(${ri})">✔ Guardar</button>
+        <button class="bcanc" onclick="toggleEdit(${ri})">Cancelar</button>
+      </div>`;
+    lista.appendChild(ed);
+  });
+}
+
+function esc(s){return String(s).replace(/"/g,'&quot;')}
+function toggleEdit(ri,e){
+  if(e)e.stopPropagation();
+  if(!estaAutenticado()){pedirClave(()=>toggleEdit(ri));return;}
+  const ed=document.getElementById(`ied_${MPid}_${ri}`);
+  if(ed)ed.classList.toggle('open');
+}
+function guardarEdit(ri){
+  const nom=document.getElementById(`e_nom_${ri}`).value.trim();
+  const ciu=document.getElementById(`e_ciu_${ri}`).value;
+  const pre=parseInt(document.getElementById(`e_pre_${ri}`).value);
+  const dir=document.getElementById(`e_dir_${ri}`).value.trim();
+  const tel=document.getElementById(`e_tel_${ri}`).value.trim();
+  const red=document.getElementById(`e_red_${ri}`).value.trim();
+  if(!nom||!ciu||isNaN(pre)||pre<=0){toast('⚠️ Completá nombre, ciudad y precio','#EF4444');return}
+  DB[MPid][ri]={local:nom,ciudad:ciu,precio:pre,dir,tel,red};
+  save(DB);renderGrid();renderStrip();renderLista();renderChips();
+  toast('✅ Datos actualizados');
+}
+function eliminar(ri,e){
+  if(e)e.stopPropagation();
+  if(!estaAutenticado()){pedirClave(()=>eliminar(ri));return;}
+  if(!confirm('¿Eliminar este precio?'))return;
+  DB[MPid].splice(ri,1);save(DB);renderGrid();renderStrip();renderLista();renderChips();
+  toast('🗑 Precio eliminado');
+}
+function agregarPrecio(){
+  if(!estaAutenticado()){pedirClave(()=>agregarPrecio());return;}
+  const local=document.getElementById('a_local').value.trim();
+  const ciudad=document.getElementById('a_ciudad').value;
+  const precio=parseInt(document.getElementById('a_precio').value);
+  const dir=document.getElementById('a_dir').value.trim();
+  const tel=document.getElementById('a_tel').value.trim();
+  const red=document.getElementById('a_red').value.trim();
+  if(!local||!ciudad||isNaN(precio)||precio<=0){toast('⚠️ Completá nombre, ciudad y precio','#EF4444');return}
+  if(!DB[MPid])DB[MPid]=[];
+  const ex=DB[MPid].findIndex(x=>x.local.toLowerCase()===local.toLowerCase()&&x.ciudad===ciudad);
+  if(ex>=0){DB[MPid][ex]={local,ciudad,precio,dir,tel,red};toast('✅ Precio actualizado')}
+  else{DB[MPid].push({local,ciudad,precio,dir,tel,red});toast('✅ Precio publicado. ¡Gracias!')}
+  save(DB);renderGrid();renderStrip();renderLista();renderChips();
+  ['a_local','a_ciudad','a_precio','a_dir','a_tel','a_red'].forEach(id=>document.getElementById(id).value='');
+  switchTab('precios',document.querySelectorAll('.tb')[0]);
+}
+function agregarGlobal(){
+  const local=document.getElementById('g_local').value.trim();
+  const ciudad=document.getElementById('g_ciudad').value;
+  const corte=document.getElementById('g_corte').value;
+  const precio=parseInt(document.getElementById('g_precio').value);
+  const dir=document.getElementById('g_dir').value.trim();
+  const tel=document.getElementById('g_tel').value.trim();
+  const red=document.getElementById('g_red').value.trim();
+  if(!local||!ciudad||!corte||isNaN(precio)||precio<=0){toast('⚠️ Completá los campos requeridos','#EF4444');return}
+  if(!DB[corte])DB[corte]=[];
+  const ex=DB[corte].findIndex(x=>x.local.toLowerCase()===local.toLowerCase()&&x.ciudad===ciudad);
+  if(ex>=0)DB[corte][ex]={local,ciudad,precio,dir,tel,red};
+  else DB[corte].push({local,ciudad,precio,dir,tel,red});
+  save(DB);renderGrid();renderStrip();
+  document.getElementById('mglobal').classList.remove('open');
+  ['g_local','g_ciudad','g_corte','g_precio','g_dir','g_tel','g_red'].forEach(id=>document.getElementById(id).value='');
+  toast('✅ Local publicado. ¡Gracias por contribuir!');
+}
+function renderStats(){
+  const arr=DB[MPid]||[];
+  if(!arr.length){document.getElementById('statsContent').innerHTML='<div class="empty"><div class="ei">📊</div><p>Sin datos aún.</p></div>';return}
+  const sorted=[...arr].sort((a,b)=>a.precio-b.precio);
+  const mn=sorted[0].precio,mx=sorted[sorted.length-1].precio;
+  const avg=Math.round(arr.reduce((s,x)=>s+x.precio,0)/arr.length);
+  const porC={};arr.forEach(x=>{if(!porC[x.ciudad])porC[x.ciudad]=[];porC[x.ciudad].push(x.precio)});
+  const avgC=Object.entries(porC).map(([c,a])=>({c,avg:Math.round(a.reduce((s,v)=>s+v,0)/a.length),n:a.length})).sort((a,b)=>a.avg-b.avg);
+  const maxAvg=Math.max(...avgC.map(x=>x.avg));
+  document.getElementById('statsContent').innerHTML=`
+    <div class="sbox">
+      <div class="sc best"><div class="sv">$${mn.toLocaleString('es-AR')}</div><div class="sl">Mínimo</div></div>
+      <div class="sc"><div class="sv">$${avg.toLocaleString('es-AR')}</div><div class="sl">Promedio</div></div>
+      <div class="sc"><div class="sv">$${mx.toLocaleString('es-AR')}</div><div class="sl">Máximo</div></div>
+    </div>
+    <div style="margin-bottom:20px">
+      <div class="sh4">Promedio por ciudad</div>
+      ${avgC.map(x=>`<div class="brow"><div class="bname">${x.c} <span style="color:#9CA3AF;font-size:.7rem">(${x.n})</span></div><div class="btrack"><div class="bfill" style="width:${Math.round(x.avg/maxAvg*100)}%"></div></div><div class="bval">$${x.avg.toLocaleString('es-AR')}</div></div>`).join('')}
+    </div>
+    <div>
+      <div class="sh4">Top 3 más económicos</div>
+      ${sorted.slice(0,3).map((x,i)=>`<div class="top3-row"><div class="top3-n">${i+1}</div><div class="top3-info"><b>${x.local}</b><span>${x.ciudad}${x.dir?' · '+x.dir:''}</span></div><div class="top3-p">$${x.precio.toLocaleString('es-AR')}</div></div>`).join('')}
+    </div>`;
+}
+function statsGlobal(){
+  let html=`<div style="position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:600;display:flex;align-items:center;justify-content:center;padding:20px" onclick="this.remove()"><div style="background:#fff;border-radius:18px;padding:28px;max-width:520px;width:100%;max-height:85vh;overflow-y:auto" onclick="event.stopPropagation()"><h3 style="font-family:'Playfair Display',serif;font-size:1.6rem;margin-bottom:6px">📊 Estadísticas del VIRCH</h3><p style="font-size:.78rem;color:#6B7280;margin-bottom:20px;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;text-transform:uppercase">Actualización: ${getFecha()}</p>`;
+  Object.entries(DB).forEach(([pid,precios])=>{
+    const m=META.find(p=>p.id===pid);if(!m)return;
+    const s=[...precios].sort((a,b)=>a.precio-b.precio);
+    const avg=Math.round(precios.reduce((sum,x)=>sum+x.precio,0)/precios.length);
+    html+=`<div style="margin-bottom:12px;padding:13px;background:#F9FAFB;border-radius:10px;border:1px solid #E5E7EB"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><b>${m.emoji} ${m.nombre}</b><span style="font-family:'Barlow Condensed',sans-serif;font-weight:700;color:#059669">desde $${s[0]?.precio.toLocaleString('es-AR')||'—'}</span></div><div style="font-family:'Barlow Condensed',sans-serif;font-size:.72rem;letter-spacing:1px;color:#6B7280;text-transform:uppercase">${precios.length} locales · promedio $${avg.toLocaleString('es-AR')} · máx $${s[s.length-1]?.precio.toLocaleString('es-AR')||'—'}</div></div>`;
+  });
+  html+=`<button onclick="this.closest('div[onclick]').remove()" style="background:#111827;color:#fff;border:none;border-radius:8px;padding:9px 22px;cursor:pointer;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;font-size:.85rem;text-transform:uppercase;margin-top:8px">Cerrar</button></div></div>`;
+  document.body.insertAdjacentHTML('beforeend',html);
+}
+function copiarCBU(){
+  navigator.clipboard.writeText('0270100010036331160017').then(()=>toast('✅ CBU copiado al portapapeles')).catch(()=>toast('CBU: 0270100010036331160017'));
+}
+function toast(msg,color='#059669'){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.style.borderLeftColor=color;
+  t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000);
+}
+// ══════════════════════════════════════════
+//  SISTEMA DE AUTENTICACIÓN — clave Menger2326
+// ══════════════════════════════════════════
+const CLAVE = 'Menger2326';
+const AUTH_SK = 'menger_auth_v1';
+let _authCallback = null;
+
+function estaAutenticado(){
+  return sessionStorage.getItem(AUTH_SK) === '1';
+}
+
+function pedirClave(callback){
+  if(estaAutenticado()){
+    callback();
+    return;
+  }
+  _authCallback = callback;
+  const bg = document.getElementById('loginBg');
+  bg.style.display = 'flex';
+  document.getElementById('loginInput').value = '';
+  document.getElementById('loginError').textContent = '';
+  setTimeout(()=>document.getElementById('loginInput').focus(), 100);
+}
+
+function verificarClave(){
+  const val = document.getElementById('loginInput').value;
+  if(val === CLAVE){
+    sessionStorage.setItem(AUTH_SK, '1');
+    document.getElementById('loginBg').style.display = 'none';
+    document.getElementById('sessionBadge').classList.add('show');
+    toast('✅ Acceso concedido. Bienvenido a Menger Club');
+    if(_authCallback){ _authCallback(); _authCallback = null; }
+  } else {
+    const err = document.getElementById('loginError');
+    err.textContent = '⚠️ Clave incorrecta. Intentá de nuevo.';
+    document.getElementById('loginInput').value = '';
+    document.getElementById('loginInput').focus();
+    setTimeout(()=>err.textContent='', 3000);
+  }
+}
+
+function cerrarLogin(){
+  document.getElementById('loginBg').style.display = 'none';
+  _authCallback = null;
+}
+
+function cerrarSesion(){
+  sessionStorage.removeItem(AUTH_SK);
+  document.getElementById('sessionBadge').classList.remove('show');
+  toast('👋 Sesión cerrada');
+}
+
+// Mostrar badge si ya hay sesión activa
+if(estaAutenticado()){
+  document.getElementById('sessionBadge').classList.add('show');
+}
+
+// Cerrar login con Escape
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape' && document.getElementById('loginBg').style.display!=='none') cerrarLogin();
+});
+
+// ══════════════════════════════════════════
+//  DASHBOARD
+// ══════════════════════════════════════════
+let dashBuilt = false;
+
+function toggleDashboard(){
+  const sec = document.getElementById('dashSection');
+  const isOpen = sec.style.display !== 'none';
+  if(isOpen){
+    sec.style.display = 'none';
+    window.scrollTo({top:0, behavior:'smooth'});
+  } else {
+    sec.style.display = 'block';
+    sec.scrollIntoView({behavior:'smooth'});
+    if(!dashBuilt){ buildDashboard(); dashBuilt = true; }
+  }
+}
+
+function buildDashboard(){
+  const CORTES = [
+    {id:'asado',    nombre:'Asado',         emoji:'🥩'},
+    {id:'vacio',    nombre:'Vacío',         emoji:'🍖'},
+    {id:'matambre', nombre:'Matambre',      emoji:'🔪'},
+    {id:'tapa',     nombre:'Tapa de Asado', emoji:'🥩'},
+    {id:'cordero',  nombre:'Cordero',       emoji:'🐑'},
+  ];
+  const CIUDADES = ['28 de Julio','Dolavon','Gaiman','Trelew','Rawson'];
+
+  // ── KPIs ──
+  const allPrecios = Object.values(DB).flat();
+  const localesUnicos = new Set(allPrecios.map(x=>x.local+'|'+x.ciudad)).size;
+  const totalPrecios = allPrecios.length;
+  const precioMin = Math.min(...allPrecios.map(x=>x.precio));
+  const precioMax = Math.max(...allPrecios.map(x=>x.precio));
+  const precioAvg = Math.round(allPrecios.reduce((s,x)=>s+x.precio,0)/allPrecios.length);
+
+  document.getElementById('dashKpis').innerHTML = [
+    {cls:'g', icon:'🏪', val:localesUnicos,                         lbl:'Locales activos'},
+    {cls:'',  icon:'📋', val:totalPrecios,                          lbl:'Precios publicados'},
+    {cls:'g', icon:'⬇️', val:'$'+precioMin.toLocaleString('es-AR'), lbl:'Precio mínimo'},
+    {cls:'r', icon:'⬆️', val:'$'+precioMax.toLocaleString('es-AR'), lbl:'Precio máximo'},
+    {cls:'o', icon:'📊', val:'$'+precioAvg.toLocaleString('es-AR'), lbl:'Precio promedio'},
+  ].map(k=>`
+    <div class="dkpi ${k.cls}">
+      <div style="font-size:1.3rem;margin-bottom:6px">${k.icon}</div>
+      <div class="dkpi-n">${k.val}</div>
+      <div class="dkpi-l">${k.lbl}</div>
+    </div>`).join('');
+
+  // ── TOP5 POR CORTE (accordions) ──
+  let top5Html = `<div class="dp-head"><h3><span>🏆</span> Top 5 mejores precios por corte</h3><span class="dp-badge">Clic para expandir</span></div><div class="dp-body">`;
+  CORTES.forEach(c=>{
+    const sorted = [...(DB[c.id]||[])].sort((a,b)=>a.precio-b.precio);
+    const min = sorted[0];
+    const rows = sorted.slice(0,5).map((item,i)=>{
+      const tagDir = item.dir ? `<span class="cm">📍 ${item.dir}</span>` : '';
+      const tagTel = item.tel ? `<span class="cm"><a href="tel:${item.tel.replace(/\s/g,'')}">📞 ${item.tel}</a></span>` : '';
+      const tagRed = item.red ? `<span class="cm"><a href="${item.red.startsWith('http')?item.red:'https://instagram.com/'+item.red.replace('@','')}" target="_blank">🌐 ${item.red}</a></span>` : '';
+      return `<div class="crow ${i===0?'best':''}">
+        <div class="crow-rank">${i+1}</div>
+        <div class="crow-info">
+          <div class="crow-nom">${item.local}</div>
+          <div class="crow-meta"><span class="cm">🏙 ${item.ciudad}</span>${tagDir}${tagTel}${tagRed}</div>
+        </div>
+        <div class="crow-p">$${item.precio.toLocaleString('es-AR')}<span style="font-size:.7rem;color:#6B7280">/kg</span></div>
+      </div>`;
+    }).join('');
+    top5Html += `
+      <div class="corte-block">
+        <button class="corte-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')">
+          <div class="ct-left"><span style="font-size:1.3rem">${c.emoji}</span> ${c.nombre} <span class="ct-precio-min">${min?'desde $'+min.precio.toLocaleString('es-AR'):''}</span></div>
+          <span class="ct-arr">▼</span>
+        </button>
+        <div class="corte-rows">${rows}</div>
+      </div>`;
+  });
+  top5Html += '</div>';
+  document.getElementById('dashTop5').innerHTML = top5Html;
+  // abrir el primero por defecto
+  const firstToggle = document.querySelector('.corte-toggle');
+  if(firstToggle){ firstToggle.classList.add('open'); firstToggle.nextElementSibling.classList.add('open'); }
+
+  // ── TABLA COMPARATIVA ──
+  let compHtml = '<thead><tr><th>Corte</th>';
+  CIUDADES.forEach(c=>{ compHtml += `<th>${c}</th>`; });
+  compHtml += '</tr></thead><tbody>';
+  CORTES.forEach(c=>{
+    const arr = DB[c.id]||[];
+    const preciosPorCiudad = {};
+    CIUDADES.forEach(ci=>{
+      const ps = arr.filter(x=>x.ciudad===ci).map(x=>x.precio);
+      preciosPorCiudad[ci] = ps.length ? Math.min(...ps) : null;
+    });
+    const vals = CIUDADES.map(ci=>preciosPorCiudad[ci]).filter(Boolean);
+    const minVal = vals.length ? Math.min(...vals) : null;
+    const maxVal = vals.length ? Math.max(...vals) : null;
+    compHtml += `<tr><td>${c.emoji} ${c.nombre}</td>`;
+    CIUDADES.forEach(ci=>{
+      const v = preciosPorCiudad[ci];
+      let cls = 'na', txt = '—';
+      if(v !== null){
+        txt = '$'+v.toLocaleString('es-AR');
+        cls = v===minVal ? 'mn' : v===maxVal ? 'mx' : 'md';
+      }
+      compHtml += `<td><span class="pchip ${cls}">${txt}</span></td>`;
+    });
+    compHtml += '</tr>';
+  });
+  compHtml += '</tbody>';
+  document.getElementById('dashComp').innerHTML = compHtml;
+
+  // ── DIRECTORIO DE LOCALES ──
+  const locMap = {};
+  CORTES.forEach(c=>{
+    (DB[c.id]||[]).forEach(item=>{
+      const key = item.local+'||'+item.ciudad;
+      if(!locMap[key]) locMap[key]={local:item.local,ciudad:item.ciudad,dir:item.dir,tel:item.tel,red:item.red,cortes:[]};
+      locMap[key].cortes.push(c.nombre);
+    });
+  });
+  const locList = Object.values(locMap).sort((a,b)=>a.ciudad.localeCompare(b.ciudad)||a.local.localeCompare(b.local));
+  document.getElementById('dashLocalCount').textContent = locList.length+' locales';
+  document.getElementById('dashLocales').innerHTML = locList.map(loc=>{
+    const cortesTags = loc.cortes.map(co=>`<span class="dc">${co}</span>`).join('');
+    const contactHtml = [
+      loc.dir ? `<a href="https://maps.google.com/?q=${encodeURIComponent(loc.dir)}" target="_blank">📍 ${loc.dir}</a>` : '',
+      loc.tel ? `<a href="tel:${loc.tel.replace(/\s/g,'')}">📞 ${loc.tel}</a>` : '',
+      loc.red ? `<a href="${loc.red.startsWith('http')?loc.red:'https://instagram.com/'+loc.red.replace('@','')}" target="_blank">🌐 ${loc.red}</a>` : '',
+    ].filter(Boolean).join('');
+    return `<div class="dloc">
+      <h4>${loc.local}</h4>
+      <div class="dl-ciudad">📍 ${loc.ciudad}</div>
+      <div class="dl-cortes">${cortesTags}</div>
+      ${contactHtml?`<div class="dl-contact">${contactHtml}</div>`:''}
+    </div>`;
+  }).join('');
+
+  // ── BOTÓN CERRAR AL FONDO ──
+  document.getElementById('dashSection').insertAdjacentHTML('beforeend',
+    `<button class="close-dash" onclick="toggleDashboard()">▲ Volver a los precios</button>`);
+}
+
+renderStrip();renderGrid();
+</script>
+</body>
+</html>
